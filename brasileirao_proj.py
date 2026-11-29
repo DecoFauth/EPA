@@ -59,7 +59,214 @@ def ratings(T, k=K, basis=BASIS):
         for t, s in T.items()
     }
 
-def project(done, left, T, k=K, basis=BASIS, sims=5000, seed=1):
+
+def classificar_vagas(ranking, resultados=None):
+    """
+    Distribui as vagas continentais de 2027 conforme os REC
+    do Brasileirão e da Copa do Brasil de 2026.
+
+    ranking: 20 clubes em ordem final.
+    resultados: JSON de resultados continentais.
+
+    Precedência operacional:
+    quando o vice da Copa já está nos grupos, aplica-se
+    primeiro o art. 4º, §8º do REC da Copa do Brasil.
+    """
+
+    resultados = resultados or {}
+
+    if len(ranking) != 20 or len(set(ranking)) != 20:
+        raise ValueError("O ranking precisa conter 20 clubes únicos.")
+
+    chaves = (
+        "libertadores_champion",
+        "sulamericana_champion",
+        "copa_brasil_champion",
+        "copa_brasil_runner_up",
+    )
+
+    for chave in chaves:
+        clube = resultados.get(chave)
+        if clube is not None and clube not in ranking:
+            raise ValueError(
+                f"{chave}: clube não encontrado no ranking: {clube}"
+            )
+
+    campeao_lib = resultados.get("libertadores_champion")
+    campeao_sula = resultados.get("sulamericana_champion")
+    campeao_copa = resultados.get("copa_brasil_champion")
+    vice_copa = resultados.get("copa_brasil_runner_up")
+
+    if campeao_copa and campeao_copa == vice_copa:
+        raise ValueError("Campeão e vice da Copa não podem ser iguais.")
+
+    ordem = {clube: i for i, clube in enumerate(ranking)}
+
+    # Os quatro últimos não podem disputar as competições de 2027.
+    rebaixados = set(ranking[-4:])
+    elegiveis = [t for t in ranking if t not in rebaixados]
+
+    # Campeões continentais elegíveis recebem vaga direta nos grupos.
+    continentais = {
+        t for t in (campeao_lib, campeao_sula)
+        if t is not None and t in elegiveis
+    }
+
+    grupos = set(continentais)
+    preliminar = set()
+
+    # Quatro vagas de grupos pelo Brasileirão.
+    # Se um campeão continental estiver no G4, sua vaga nacional
+    # é redistribuída ao próximo clube elegível.
+    vagas_grupos_nacionais = 4
+
+    for clube in elegiveis:
+        if clube in grupos:
+            continue
+        if vagas_grupos_nacionais > 0:
+            grupos.add(clube)
+            vagas_grupos_nacionais -= 1
+
+    # Uma vaga preliminar original pelo Brasileirão.
+    for clube in elegiveis:
+        if clube not in grupos:
+            preliminar.add(clube)
+            break
+
+    vagas_grupos_liberadas = 0
+    vagas_prelim_liberadas = 0
+
+    def preencher_grupos(quantidade):
+        nonlocal grupos
+        for _ in range(quantidade):
+            for clube in elegiveis:
+                if clube not in grupos and clube not in preliminar:
+                    grupos.add(clube)
+                    break
+
+    def preencher_preliminar(quantidade):
+        nonlocal preliminar
+        for _ in range(quantidade):
+            for clube in elegiveis:
+                if clube not in grupos and clube not in preliminar:
+                    preliminar.add(clube)
+                    break
+
+    # A Copa só pode ser distribuída quando campeão e vice
+    # são conhecidos.
+    if campeao_copa is not None and vice_copa is not None:
+
+        campeao_elegivel = campeao_copa in elegiveis
+        vice_elegivel = vice_copa in elegiveis
+
+        campeao_em_grupos = campeao_copa in grupos
+        campeao_em_preliminar = campeao_copa in preliminar
+
+        vice_em_grupos = vice_copa in grupos
+        vice_em_preliminar = vice_copa in preliminar
+
+        # REC Copa, art. 4º, §8º:
+        # vice já tem vaga nos grupos por outra competição.
+        # As duas vagas da Copa retornam ao Brasileirão.
+        if vice_em_grupos:
+            vagas_grupos_liberadas += 1
+            vagas_prelim_liberadas += 1
+
+        # REC Copa, art. 4º, §7º:
+        # campeão não participa da Série A de 2027.
+        elif not campeao_elegivel:
+            if vice_elegivel:
+                grupos.add(vice_copa)
+
+                if vice_em_preliminar:
+                    preliminar.remove(vice_copa)
+                    vagas_prelim_liberadas += 1
+            else:
+                vagas_grupos_liberadas += 1
+
+            vagas_prelim_liberadas += 1
+
+        # REC Copa, art. 4º, §1º:
+        # campeão já tem grupos por título continental.
+        elif campeao_copa in continentais:
+            if vice_elegivel:
+                grupos.add(vice_copa)
+
+                if vice_em_preliminar:
+                    preliminar.remove(vice_copa)
+                    vagas_prelim_liberadas += 1
+            else:
+                vagas_grupos_liberadas += 1
+
+            # A vaga preliminar da Copa retorna ao Brasileirão.
+            vagas_prelim_liberadas += 1
+
+        # REC Brasileiro, art. 6º, §4º:
+        # campeão da Copa já ocupa vaga de grupos pelo Brasileirão.
+        elif campeao_em_grupos:
+            vagas_grupos_liberadas += 1
+
+            if vice_elegivel:
+                if vice_em_preliminar:
+                    # Vice usa a vaga da Copa; libera sua vaga nacional.
+                    vagas_prelim_liberadas += 1
+                else:
+                    preliminar.add(vice_copa)
+            else:
+                vagas_prelim_liberadas += 1
+
+        # REC Copa, art. 4º, §2º:
+        # campeão estava na vaga preliminar do Brasileirão.
+        # Usa a vaga direta da Copa e libera a vaga nacional.
+        elif campeao_em_preliminar:
+            preliminar.remove(campeao_copa)
+            grupos.add(campeao_copa)
+            vagas_prelim_liberadas += 1
+
+            if vice_elegivel:
+                if vice_em_preliminar:
+                    vagas_prelim_liberadas += 1
+                else:
+                    preliminar.add(vice_copa)
+            else:
+                vagas_prelim_liberadas += 1
+
+        # Distribuição normal das vagas da Copa.
+        else:
+            if campeao_elegivel:
+                grupos.add(campeao_copa)
+            else:
+                vagas_grupos_liberadas += 1
+
+            if vice_elegivel:
+                if vice_em_preliminar:
+                    # Vice usa a vaga da Copa e libera a nacional.
+                    vagas_prelim_liberadas += 1
+                else:
+                    preliminar.add(vice_copa)
+            else:
+                vagas_prelim_liberadas += 1
+
+    # Redistribui as vagas liberadas, sem duplicar clubes.
+    preencher_grupos(vagas_grupos_liberadas)
+    preencher_preliminar(vagas_prelim_liberadas)
+
+    # Sul-Americana: seis melhores elegíveis fora da Libertadores.
+    sulamericana = [
+        clube for clube in elegiveis
+        if clube not in grupos and clube not in preliminar
+    ][:6]
+
+    return {
+        "grupos": sorted(grupos, key=lambda t: ordem[t]),
+        "preliminar": sorted(preliminar, key=lambda t: ordem[t]),
+        "libertadores": sorted(grupos | preliminar, key=lambda t: ordem[t]),
+        "sulamericana": sulamericana,
+        "rebaixados": sorted(rebaixados, key=lambda t: ordem[t]),
+    }
+
+
+def project(done, left, T, k=K, basis=BASIS, sims=5000, seed=1, continental_results=None):
     R = ratings(T, k, basis)
 
     mu_h = sum(x[2] for x in done) / len(done)
@@ -109,6 +316,8 @@ def project(done, left, T, k=K, basis=BASIS, sims=5000, seed=1):
 
     tit = {t: 0 for t in names}
     top4 = dict(tit)
+    grupos = dict(tit)
+    libertadores = dict(tit)
     prelib = dict(tit)
     sula = dict(tit)
     rel = dict(tit)
@@ -132,15 +341,27 @@ def project(done, left, T, k=K, basis=BASIS, sims=5000, seed=1):
                 p[h] += 1
                 p[a] += 1
 
-        for i, t in enumerate(
-            sorted(names, key=lambda t: (-p[t], -g[t], rng.random()))
-        ):
+        ranking = sorted(
+            names,
+            key=lambda t: (-p[t], -g[t], rng.random())
+        )
+
+        vagas = classificar_vagas(ranking, continental_results)
+
+        grupos_sim = set(vagas["grupos"])
+        libertadores_sim = set(vagas["libertadores"])
+        prelim_sim = set(vagas["preliminar"])
+        sula_sim = set(vagas["sulamericana"])
+
+        for i, t in enumerate(ranking):
             fin[t].append(p[t])
             tit[t] += i == 0
             top4[t] += i < 4
-            prelib[t] += i == 4
-            sula[t] += 5 <= i <= 10
-            rel[t] += i >= len(names) - 4
+            grupos[t] += t in grupos_sim
+            libertadores[t] += t in libertadores_sim
+            prelib[t] += t in prelim_sim
+            sula[t] += t in sula_sim
+            rel[t] += t in vagas["rebaixados"]
 
     out["teams"] = []
 
@@ -157,6 +378,8 @@ def project(done, left, T, k=K, basis=BASIS, sims=5000, seed=1):
             "hi": v[int(sims * .9)],
             "title": round(tit[t] / sims, 4),
             "top4": round(top4[t] / sims, 4),
+            "grupos": round(grupos[t] / sims, 4),
+            "libertadores": round(libertadores[t] / sims, 4),
             "prelib": round(prelib[t] / sims, 4),
             "sula": round(sula[t] / sims, 4),
             "rel": round(rel[t] / sims, 4),
@@ -167,6 +390,127 @@ def project(done, left, T, k=K, basis=BASIS, sims=5000, seed=1):
     out["teams"].sort(key=lambda r: -r["exp"])
 
     return out
+
+
+def test_classificacao():
+    """Testa a distribuição das vagas sem depender de dados do FotMob."""
+    ranking = [f"Time {i}" for i in range(1, 21)]
+
+    def check(nome, resultados, grupos, preliminar):
+        resultado = classificar_vagas(ranking, resultados)
+        assert resultado["grupos"] == grupos, (
+            f"{nome}: grupos inesperados: {resultado['grupos']}"
+        )
+        assert resultado["preliminar"] == preliminar, (
+            f"{nome}: preliminar inesperada: {resultado['preliminar']}"
+        )
+        assert len(resultado["sulamericana"]) == 6, nome
+        assert not (set(resultado["libertadores"]) &
+                    set(resultado["sulamericana"])), nome
+        assert not (set(resultado["libertadores"]) &
+                    set(resultado["rebaixados"])), nome
+        return resultado
+
+    # Cenário sem campeões ou finalistas informados.
+    check(
+        "base",
+        {},
+        ranking[:4],
+        [ranking[4]]
+    )
+
+    # Campeão da Copa no G4; vice na 5ª posição:
+    # vaga de grupos redistribuída, vice ocupa a preliminar da Copa,
+    # e a preliminar nacional duplicada volta à classificação.
+    check(
+        "campeao da Copa no G4",
+        {
+            "copa_brasil_champion": ranking[0],
+            "copa_brasil_runner_up": ranking[4],
+        },
+        ranking[:4] + [ranking[5]],
+        [ranking[4], ranking[6]],
+    )
+
+    # Campeão da Copa em 5º: usa a vaga direta da Copa.
+    check(
+        "campeao da Copa em 5o",
+        {
+            "copa_brasil_champion": ranking[4],
+            "copa_brasil_runner_up": ranking[5],
+        },
+        ranking[:5],
+        [ranking[5], ranking[6]],
+    )
+
+    # Vice já tem vaga nos grupos: as duas vagas da Copa retornam
+    # à classificação nacional, respeitando os já classificados.
+    check(
+        "vice da Copa no G4",
+        {
+            "copa_brasil_champion": ranking[9],
+            "copa_brasil_runner_up": ranking[0],
+        },
+        ranking[:4] + [ranking[5]],
+        [ranking[4], ranking[6]],
+    )
+
+    # Campeão continental no G4: vaga nacional redistribuída.
+    check(
+        "campeao continental no G4",
+        {"libertadores_champion": ranking[0]},
+        ranking[:5],
+        [ranking[5]],
+    )
+
+    # Campeão continental rebaixado não recebe vaga de 2027.
+    check(
+        "campeao continental rebaixado",
+        {"libertadores_champion": ranking[17]},
+        ranking[:4],
+        [ranking[4]],
+    )
+
+    # Varredura combinatória: qualquer par de finalistas da Copa,
+    # com diferentes campeões continentais ou sem campeões.
+    opcoes = [None] + ranking
+    total = 0
+
+    for campeao_copa, vice_copa in (
+        (a, b) for a in ranking for b in ranking if a != b
+    ):
+        for campeao_lib in opcoes:
+            for campeao_sula in opcoes:
+                if campeao_lib is not None and campeao_lib == campeao_sula:
+                    continue
+
+                resultados = {
+                    "copa_brasil_champion": campeao_copa,
+                    "copa_brasil_runner_up": vice_copa,
+                    "libertadores_champion": campeao_lib,
+                    "sulamericana_champion": campeao_sula,
+                }
+                r = classificar_vagas(ranking, resultados)
+
+                grupos = set(r["grupos"])
+                preliminar = set(r["preliminar"])
+                libertadores = set(r["libertadores"])
+                sula = set(r["sulamericana"])
+                rebaixados = set(r["rebaixados"])
+
+                assert grupos.isdisjoint(preliminar)
+                assert libertadores == grupos | preliminar
+                assert libertadores.isdisjoint(sula)
+                assert libertadores.isdisjoint(rebaixados)
+                assert sula.isdisjoint(rebaixados)
+                assert len(sula) == 6
+                total += 1
+
+    print("Testes de cenários específicos: OK")
+    print(f"Combinações verificadas: {total:,}")
+    print("Integridade das vagas: OK")
+    return True
+
 
 SEASON_IDS = {
     2026: 1000000388,
@@ -267,11 +611,27 @@ def load_season(season):
 def generate_projection(season=2026, sims=5000):
     data = load_season(season)
 
+    continental_results = None
+
+    if season == 2026:
+        resultados_path = (
+            __import__("pathlib").Path(
+                "docs/data/resultados-continentais.json"
+            )
+        )
+
+        if resultados_path.exists():
+            with resultados_path.open(
+                "r", encoding="utf-8"
+            ) as f:
+                continental_results = json.load(f)
+
     result = project(
         data["done"],
         data["left"],
         data["teams"],
-        sims=sims
+        sims=sims,
+        continental_results=continental_results
     )
 
     output = {
@@ -310,6 +670,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--season", type=int, default=2026)
     parser.add_argument("--sims", type=int, default=5000)
+    parser.add_argument(
+        "--test-classification",
+        action="store_true",
+        help="Testa as regras de classificação sem carregar dados do FotMob."
+    )
     args = parser.parse_args()
 
-    generate_projection(args.season, args.sims)
+    if args.test_classification:
+        test_classificacao()
+    else:
+        generate_projection(args.season, args.sims)

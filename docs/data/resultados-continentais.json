@@ -1,8 +1,13 @@
 {
   "season": 2026,
-  "manual_overrides": {},
-  "sources": {
-    "sulamericana_champion": "FotMob"
+  "manual_overrides": {
+    "libertadores_champion": "Palmeiras",
+    "sulamericana_champion": "Boca Juniors"
   },
+  "sources": {
+    "libertadores_champion": "manual",
+    "sulamericana_champion": "manual"
+  },
+  "libertadores_champion": "Palmeiras",
   "sulamericana_champion": "Boca Juniors"
 }

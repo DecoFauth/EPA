@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T16:57+00:00",
+  "updated": "2026-11-29T09:24+00:00",
   "competition": "Brasileirão Série A",
   "season": 2026,
   "games": 37,
@@ -18,8 +18,8 @@
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 0.0,
-      "att": 1.286,
-      "dfn": 0.73
+      "att": 1.284,
+      "dfn": 0.729
     },
     {
       "team": "Palmeiras",
@@ -34,8 +34,8 @@
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 0.0,
-      "att": 1.037,
-      "dfn": 0.767
+      "att": 1.036,
+      "dfn": 0.766
     },
     {
       "team": "Cruzeiro",
@@ -50,8 +50,8 @@
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 0.0,
-      "att": 1.152,
-      "dfn": 0.963
+      "att": 1.15,
+      "dfn": 0.961
     },
     {
       "team": "Fluminense",
@@ -62,12 +62,12 @@
       "lo": 63,
       "hi": 66,
       "title": 0.0,
-      "top4": 0.9678,
-      "prelib": 0.0322,
+      "top4": 0.968,
+      "prelib": 0.032,
       "sula": 0.0,
       "rel": 0.0,
-      "att": 1.092,
-      "dfn": 0.898
+      "att": 1.09,
+      "dfn": 0.896
     },
     {
       "team": "Athletico Paranaense",
@@ -78,28 +78,28 @@
       "lo": 57,
       "hi": 63,
       "title": 0.0,
-      "top4": 0.0322,
-      "prelib": 0.85,
-      "sula": 0.1178,
+      "top4": 0.032,
+      "prelib": 0.7374,
+      "sula": 0.2306,
       "rel": 0.0,
-      "att": 1.007,
-      "dfn": 0.912
+      "att": 1.005,
+      "dfn": 0.911
     },
     {
       "team": "Bahia",
-      "j": 36,
-      "pts": 54,
-      "gd": 4,
-      "exp": 56.9,
-      "lo": 54,
+      "j": 37,
+      "pts": 57,
+      "gd": 5,
+      "exp": 58.6,
+      "lo": 57,
       "hi": 60,
       "title": 0.0,
       "top4": 0.0,
-      "prelib": 0.1,
-      "sula": 0.9,
+      "prelib": 0.2112,
+      "sula": 0.7888,
       "rel": 0.0,
-      "att": 1.126,
-      "dfn": 1.094
+      "att": 1.111,
+      "dfn": 1.128
     },
     {
       "team": "Atlético-MG",
@@ -111,11 +111,11 @@
       "hi": 58,
       "title": 0.0,
       "top4": 0.0,
-      "prelib": 0.0178,
-      "sula": 0.9822,
+      "prelib": 0.0194,
+      "sula": 0.9806,
       "rel": 0.0,
-      "att": 1.007,
-      "dfn": 0.988
+      "att": 1.005,
+      "dfn": 0.987
     },
     {
       "team": "Santos",
@@ -130,40 +130,40 @@
       "prelib": 0.0,
       "sula": 0.9996,
       "rel": 0.0,
-      "att": 1.075,
-      "dfn": 1.004
+      "att": 1.074,
+      "dfn": 1.003
     },
     {
       "team": "RB Bragantino",
       "j": 36,
       "pts": 50,
       "gd": 5,
-      "exp": 52.7,
+      "exp": 52.8,
       "lo": 50,
       "hi": 56,
       "title": 0.0,
       "top4": 0.0,
       "prelib": 0.0,
-      "sula": 0.9994,
+      "sula": 0.9988,
       "rel": 0.0,
-      "att": 1.129,
-      "dfn": 0.984
+      "att": 1.128,
+      "dfn": 0.983
     },
     {
       "team": "Vasco da Gama",
       "j": 36,
       "pts": 47,
       "gd": -5,
-      "exp": 50.5,
+      "exp": 50.4,
       "lo": 48,
       "hi": 53,
       "title": 0.0,
       "top4": 0.0,
       "prelib": 0.0,
-      "sula": 0.9124,
+      "sula": 0.9192,
       "rel": 0.0,
-      "att": 1.146,
-      "dfn": 0.844
+      "att": 1.144,
+      "dfn": 0.842
     },
     {
       "team": "São Paulo",
@@ -176,10 +176,10 @@
       "title": 0.0,
       "top4": 0.0,
       "prelib": 0.0,
-      "sula": 0.9018,
+      "sula": 0.9448,
       "rel": 0.0,
-      "att": 1.03,
-      "dfn": 0.917
+      "att": 1.029,
+      "dfn": 0.916
     },
     {
       "team": "Coritiba",
@@ -192,10 +192,10 @@
       "title": 0.0,
       "top4": 0.0,
       "prelib": 0.0,
-      "sula": 0.0732,
+      "sula": 0.0706,
       "rel": 0.0,
-      "att": 0.835,
-      "dfn": 1.177
+      "att": 0.834,
+      "dfn": 1.176
     },
     {
       "team": "Vitória",
@@ -209,25 +209,9 @@
       "top4": 0.0,
       "prelib": 0.0,
       "sula": 0.062,
-      "rel": 0.044,
-      "att": 0.824,
-      "dfn": 1.08
-    },
-    {
-      "team": "Botafogo",
-      "j": 36,
-      "pts": 43,
-      "gd": -11,
-      "exp": 45.5,
-      "lo": 43,
-      "hi": 47,
-      "title": 0.0,
-      "top4": 0.0,
-      "prelib": 0.0,
-      "sula": 0.0456,
-      "rel": 0.0856,
-      "att": 0.933,
-      "dfn": 1.046
+      "rel": 0.0262,
+      "att": 0.823,
+      "dfn": 1.078
     },
     {
       "team": "Corinthians",
@@ -240,10 +224,26 @@
       "title": 0.0,
       "top4": 0.0,
       "prelib": 0.0,
-      "sula": 0.0044,
-      "rel": 0.1522,
-      "att": 0.851,
-      "dfn": 0.871
+      "sula": 0.003,
+      "rel": 0.1464,
+      "att": 0.85,
+      "dfn": 0.869
+    },
+    {
+      "team": "Botafogo",
+      "j": 37,
+      "pts": 43,
+      "gd": -12,
+      "exp": 44.0,
+      "lo": 43,
+      "hi": 46,
+      "title": 0.0,
+      "top4": 0.0,
+      "prelib": 0.0,
+      "sula": 0.0,
+      "rel": 0.1802,
+      "att": 0.972,
+      "dfn": 1.035
     },
     {
       "team": "Mirassol",
@@ -256,10 +256,10 @@
       "title": 0.0,
       "top4": 0.0,
       "prelib": 0.0,
-      "sula": 0.0012,
-      "rel": 0.4074,
-      "att": 0.951,
-      "dfn": 1.055
+      "sula": 0.0008,
+      "rel": 0.3594,
+      "att": 0.949,
+      "dfn": 1.053
     },
     {
       "team": "Grêmio",
@@ -272,26 +272,26 @@
       "title": 0.0,
       "top4": 0.0,
       "prelib": 0.0,
-      "sula": 0.0004,
-      "rel": 0.4294,
-      "att": 0.853,
-      "dfn": 1.196
+      "sula": 0.0012,
+      "rel": 0.4076,
+      "att": 0.852,
+      "dfn": 1.194
     },
     {
       "team": "Internacional",
       "j": 36,
       "pts": 38,
       "gd": -8,
-      "exp": 40.7,
+      "exp": 40.6,
       "lo": 38,
       "hi": 44,
       "title": 0.0,
       "top4": 0.0,
       "prelib": 0.0,
       "sula": 0.0,
-      "rel": 0.8814,
-      "att": 1.099,
-      "dfn": 0.977
+      "rel": 0.8802,
+      "att": 1.097,
+      "dfn": 0.976
     },
     {
       "team": "Remo",
@@ -306,8 +306,8 @@
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 1.0,
-      "att": 0.801,
-      "dfn": 1.204
+      "att": 0.8,
+      "dfn": 1.202
     },
     {
       "team": "Chapecoense",
@@ -322,8 +322,8 @@
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 1.0,
-      "att": 0.769,
-      "dfn": 1.292
+      "att": 0.768,
+      "dfn": 1.29
     }
   ]
 }

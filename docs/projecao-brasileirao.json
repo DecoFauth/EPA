@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T17:37+00:00",
+  "updated": "2026-11-29T19:33+00:00",
   "competition": "Brasileirão Série A",
   "season": 2026,
   "games": 37,
@@ -7,7 +7,7 @@
   "teams": [
     {
       "team": "Flamengo",
-      "j": 36,
+      "j": 37,
       "pts": 80,
       "gd": 43,
       "exp": 84.4,
@@ -15,11 +15,13 @@
       "hi": 86,
       "title": 1.0,
       "top4": 1.0,
+      "grupos": 1.0,
+      "libertadores": 1.0,
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 0.0,
-      "att": 1.284,
-      "dfn": 0.729
+      "att": 1.26,
+      "dfn": 0.719
     },
     {
       "team": "Palmeiras",
@@ -31,11 +33,13 @@
       "hi": 77,
       "title": 0.0,
       "top4": 1.0,
+      "grupos": 1.0,
+      "libertadores": 1.0,
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 0.0,
-      "att": 1.035,
-      "dfn": 0.766
+      "att": 1.039,
+      "dfn": 0.769
     },
     {
       "team": "Cruzeiro",
@@ -47,11 +51,13 @@
       "hi": 72,
       "title": 0.0,
       "top4": 1.0,
+      "grupos": 1.0,
+      "libertadores": 1.0,
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 0.0,
-      "att": 1.151,
-      "dfn": 0.966
+      "att": 1.156,
+      "dfn": 0.97
     },
     {
       "team": "Fluminense",
@@ -63,11 +69,13 @@
       "hi": 66,
       "title": 0.0,
       "top4": 0.9678,
+      "grupos": 0.9678,
+      "libertadores": 1.0,
       "prelib": 0.0322,
       "sula": 0.0,
       "rel": 0.0,
-      "att": 1.093,
-      "dfn": 0.896
+      "att": 1.098,
+      "dfn": 0.899
     },
     {
       "team": "Athletico Paranaense",
@@ -79,11 +87,13 @@
       "hi": 63,
       "title": 0.0,
       "top4": 0.0322,
-      "prelib": 0.7372,
-      "sula": 0.2306,
+      "grupos": 0.0322,
+      "libertadores": 0.7678,
+      "prelib": 0.7356,
+      "sula": 0.2322,
       "rel": 0.0,
-      "att": 1.005,
-      "dfn": 0.911
+      "att": 1.009,
+      "dfn": 0.914
     },
     {
       "team": "Bahia",
@@ -95,11 +105,13 @@
       "hi": 60,
       "title": 0.0,
       "top4": 0.0,
-      "prelib": 0.2112,
-      "sula": 0.7888,
+      "grupos": 0.0,
+      "libertadores": 0.2122,
+      "prelib": 0.2122,
+      "sula": 0.7878,
       "rel": 0.0,
-      "att": 1.111,
-      "dfn": 1.128
+      "att": 1.115,
+      "dfn": 1.132
     },
     {
       "team": "Atlético-MG",
@@ -111,15 +123,17 @@
       "hi": 58,
       "title": 0.0,
       "top4": 0.0,
-      "prelib": 0.0194,
-      "sula": 0.9806,
+      "grupos": 0.0,
+      "libertadores": 0.02,
+      "prelib": 0.02,
+      "sula": 0.98,
       "rel": 0.0,
-      "att": 1.005,
-      "dfn": 0.986
+      "att": 1.009,
+      "dfn": 0.99
     },
     {
       "team": "Santos",
-      "j": 36,
+      "j": 37,
       "pts": 50,
       "gd": 0,
       "exp": 53.2,
@@ -127,11 +141,13 @@
       "hi": 56,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
       "sula": 0.9998,
       "rel": 0.0,
-      "att": 1.073,
-      "dfn": 1.002
+      "att": 1.062,
+      "dfn": 0.984
     },
     {
       "team": "RB Bragantino",
@@ -143,11 +159,13 @@
       "hi": 56,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
-      "sula": 0.9988,
+      "sula": 0.999,
       "rel": 0.0,
-      "att": 1.127,
-      "dfn": 0.983
+      "att": 1.132,
+      "dfn": 0.986
     },
     {
       "team": "Vasco da Gama",
@@ -159,11 +177,13 @@
       "hi": 53,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
       "sula": 0.919,
       "rel": 0.0,
-      "att": 1.144,
-      "dfn": 0.842
+      "att": 1.148,
+      "dfn": 0.845
     },
     {
       "team": "São Paulo",
@@ -175,15 +195,17 @@
       "hi": 51,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
-      "sula": 0.9446,
+      "sula": 0.9412,
       "rel": 0.0,
-      "att": 1.028,
-      "dfn": 0.915
+      "att": 1.032,
+      "dfn": 0.919
     },
     {
       "team": "Coritiba",
-      "j": 36,
+      "j": 37,
       "pts": 45,
       "gd": -11,
       "exp": 46.5,
@@ -191,15 +213,17 @@
       "hi": 49,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
-      "sula": 0.0706,
+      "sula": 0.0732,
       "rel": 0.0,
-      "att": 0.834,
-      "dfn": 1.175
+      "att": 0.822,
+      "dfn": 1.155
     },
     {
       "team": "Vitória",
-      "j": 36,
+      "j": 37,
       "pts": 44,
       "gd": -12,
       "exp": 46.0,
@@ -207,11 +231,13 @@
       "hi": 48,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
-      "sula": 0.0622,
-      "rel": 0.0264,
-      "att": 0.823,
-      "dfn": 1.078
+      "sula": 0.0624,
+      "rel": 0.0262,
+      "att": 0.81,
+      "dfn": 1.065
     },
     {
       "team": "Corinthians",
@@ -223,11 +249,13 @@
       "hi": 47,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
-      "sula": 0.003,
-      "rel": 0.1466,
-      "att": 0.85,
-      "dfn": 0.869
+      "sula": 0.0032,
+      "rel": 0.146,
+      "att": 0.853,
+      "dfn": 0.872
     },
     {
       "team": "Botafogo",
@@ -239,11 +267,13 @@
       "hi": 46,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
       "sula": 0.0,
-      "rel": 0.1806,
-      "att": 0.972,
-      "dfn": 1.035
+      "rel": 0.1822,
+      "att": 0.976,
+      "dfn": 1.039
     },
     {
       "team": "Mirassol",
@@ -255,11 +285,13 @@
       "hi": 47,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
-      "sula": 0.0008,
-      "rel": 0.3596,
-      "att": 0.949,
-      "dfn": 1.053
+      "sula": 0.0012,
+      "rel": 0.3586,
+      "att": 0.952,
+      "dfn": 1.057
     },
     {
       "team": "Grêmio",
@@ -271,11 +303,13 @@
       "hi": 45,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
-      "sula": 0.0012,
-      "rel": 0.4074,
-      "att": 0.852,
-      "dfn": 1.193
+      "sula": 0.001,
+      "rel": 0.4088,
+      "att": 0.855,
+      "dfn": 1.198
     },
     {
       "team": "Internacional",
@@ -287,11 +321,13 @@
       "hi": 44,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
       "sula": 0.0,
-      "rel": 0.8794,
-      "att": 1.097,
-      "dfn": 0.975
+      "rel": 0.8782,
+      "att": 1.101,
+      "dfn": 0.979
     },
     {
       "team": "Remo",
@@ -303,11 +339,13 @@
       "hi": 35,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 1.0,
-      "att": 0.8,
-      "dfn": 1.202
+      "att": 0.803,
+      "dfn": 1.207
     },
     {
       "team": "Chapecoense",
@@ -319,11 +357,13 @@
       "hi": 25,
       "title": 0.0,
       "top4": 0.0,
+      "grupos": 0.0,
+      "libertadores": 0.0,
       "prelib": 0.0,
       "sula": 0.0,
       "rel": 1.0,
-      "att": 0.768,
-      "dfn": 1.29
+      "att": 0.771,
+      "dfn": 1.295
     }
   ]
 }

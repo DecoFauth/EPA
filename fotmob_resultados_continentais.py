@@ -90,8 +90,29 @@ def buscar_temporada(competicao_id, ccode, season):
 def atualizar(season):
     dados = carregar_json(season)
 
+    # 1) Aplica primeiro os resultados confirmados manualmente.
+    # Eles não dependem de a temporada estar disponível no FotMob.
+    for nome, config in COMPETICOES.items():
+        for campo_json in config["campos"].values():
+            manual = dados["manual_overrides"].get(campo_json)
+            if manual:
+                dados[campo_json] = manual
+                dados["sources"][campo_json] = "manual"
+                print(f"{campo_json}: {manual} (correção manual)")
+
+    # 2) Consulta o FotMob apenas para campos sem correção manual.
     for nome, config in COMPETICOES.items():
         print(f"\\nConsultando {nome}...")
+
+        campos_pendentes = {
+            campo_fotmob: campo_json
+            for campo_fotmob, campo_json in config["campos"].items()
+            if not dados["manual_overrides"].get(campo_json)
+        }
+
+        if not campos_pendentes:
+            print("Todos os resultados desta competição já foram definidos manualmente.")
+            continue
 
         try:
             temporada = buscar_temporada(
@@ -104,18 +125,11 @@ def atualizar(season):
                 print(f"Temporada {season} ainda não disponível no FotMob.")
                 continue
 
-            for campo_fotmob, campo_json in config["campos"].items():
+            for campo_fotmob, campo_json in campos_pendentes.items():
                 valor = nome_time(temporada.get(campo_fotmob))
 
                 if not valor:
                     print(f"{campo_json}: resultado ainda não confirmado.")
-                    continue
-
-                # Correção manual sempre tem prioridade
-                manual = dados["manual_overrides"].get(campo_json)
-
-                if manual:
-                    print(f"{campo_json}: mantendo correção manual ({manual}).")
                     continue
 
                 dados[campo_json] = valor

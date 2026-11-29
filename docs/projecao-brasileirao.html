@@ -25,7 +25,7 @@ tbody tr:hover{background:var(--hi)}.b{font-weight:600}.z{color:var(--mu)}
 <div class="mu"><a href="brasileirao.html">← EPA dos jogadores</a> · <span id="up">Carregando…</span></div>
 <div id="t"></div>
 <p class="mu"><b>Como funciona.</b> Cada time recebe um rating de ataque e de defesa a partir do xG criado e sofrido, ajustado em direção à média da liga quando há poucos jogos. Esses ratings estimam os gols esperados de cada partida restante por meio de uma distribuição de Poisson. A tabela final é simulada 5.000 vezes. A faixa mostra o intervalo de 80% dos pontos finais simulados.</p>
-<p class="mu"><b>Probabilidades.</b> Título, G4, 5º lugar (pré-Libertadores), 6º ao 11º lugar (Sul-Americana) e Z4 são estimativas baseadas nas posições definidas atualmente no modelo. Não são garantias de classificação ou rebaixamento.</p>
+<p class="mu"><b>Classificação continental.</b> Libertadores (fase de grupos), Libertadores (fase preliminar) e Sul-Americana são calculadas em cada simulação considerando as vagas redistribuídas e os campeões continentais informados. Z4 indica o risco de rebaixamento. As probabilidades são estimativas, não garantias.</p>
 </main>
 <script>
 const f=v=>v<.005?'<1%':Math.round(v*100)+'%';
@@ -35,8 +35,8 @@ const pc=v=>(v>=1?'+':'')+Math.round((v-1)*100)+'%';
 try{
 const D=await(await fetch('projecao-brasileirao.json?v='+Date.now())).json();
 document.getElementById('up').textContent='Atualizado em '+new Date(D.updated).toLocaleString('pt-BR')+' · '+D.games+' jogos por time · '+D.sims+' simulações';
-document.getElementById('t').innerHTML='<table><thead><tr><th>#</th><th>Time</th><th>J</th><th>Pts</th><th>Pts finais</th><th>Faixa 80%</th><th>Título</th><th>G4</th><th>Pré-Libertadores</th><th>Sul-Americana</th><th>Z4</th><th>Ataque</th><th>Defesa</th></tr></thead><tbody>'+
-D.teams.map((t,i)=>`<tr><td>${i+1}</td><td>${e(t.team)}</td><td>${t.j}</td><td>${t.pts}</td><td class="b">${t.exp.toFixed(1)}</td><td class="z">${t.lo}–${t.hi}</td><td>${f(t.title)}</td><td>${f(t.top4)}</td><td>${f(t.prelib)}</td><td>${f(t.sula)}</td><td>${f(t.rel)}</td><td>${pc(t.att)}</td><td>${pc(t.dfn)}</td></tr>`).join('')+'</tbody></table>';
+document.getElementById('t').innerHTML='<table><thead><tr><th>#</th><th>Time</th><th>J</th><th>Pts</th><th>Pts finais</th><th>Faixa 80%</th><th>Título</th><th>Libertadores · Grupos</th><th>Libertadores · Preliminar</th><th>Sul-Americana</th><th>Z4</th><th>Ataque</th><th>Defesa</th></tr></thead><tbody>'+
+D.teams.map((t,i)=>`<tr><td>${i+1}</td><td>${e(t.team)}</td><td>${t.j}</td><td>${t.pts}</td><td class="b">${t.exp.toFixed(1)}</td><td class="z">${t.lo}–${t.hi}</td><td>${f(t.title)}</td><td>${f(t.grupos)}</td><td>${f(t.prelib)}</td><td>${f(t.sula)}</td><td>${f(t.rel)}</td><td>${pc(t.att)}</td><td>${pc(t.dfn)}</td></tr>`).join('')+'</tbody></table>';
 }catch(x){
 document.getElementById('t').innerHTML='<p class="mu" style="padding:12px">Ainda não há projeção publicada. Verifique se o arquivo projecao-brasileirao.json está disponível.</p>';
 }

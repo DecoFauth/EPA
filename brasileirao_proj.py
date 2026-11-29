@@ -85,7 +85,10 @@ def classificar_vagas(ranking, resultados=None):
         "copa_brasil_runner_up",
     )
 
-    for chave in chaves:
+    # Campeões continentais podem ser de outros países e, portanto,
+    # não precisam aparecer no ranking do Brasileirão. Só os finalistas
+    # da Copa do Brasil precisam pertencer à Série A brasileira.
+    for chave in ("copa_brasil_champion", "copa_brasil_runner_up"):
         clube = resultados.get(chave)
         if clube is not None and clube not in ranking:
             raise ValueError(
@@ -470,6 +473,16 @@ def test_classificacao():
         ranking[:4],
         [ranking[4]],
     )
+
+    # Campeão da Sul-Americana estrangeiro não faz parte do ranking
+    # brasileiro e não deve interromper a projeção.
+    estrangeiro = check(
+        "campeao da Sul-Americana estrangeiro",
+        {"sulamericana_champion": "Boca Juniors"},
+        ranking[:4],
+        [ranking[4]],
+    )
+    assert "Boca Juniors" not in estrangeiro["libertadores"]
 
     # Varredura combinatória: qualquer par de finalistas da Copa,
     # com diferentes campeões continentais ou sem campeões.

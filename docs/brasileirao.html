@@ -18,13 +18,14 @@ th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}th{background:var(--hi);cu
 <div class="mu"><a href="index.html">EPA dos jogadores</a> · <a href="projecao-brasileirao.html">Projeção dos times →</a></div>
 <div class="mu" id="status">Carregando dados…</div>
 <div class="ctl">
-<select id="season"><option value="2026">2026 · Em andamento</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
+<select id="season"><option value="2026">2026 · Em andamento</option></select>
+<!-- Temporadas anteriores desativadas por enquanto (defesa incompleta para jogadores fora dos rankings do FotMob). Para reativar, volte as opções: <option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option> -->
 <input id="q" type="search" placeholder="Buscar jogador">
 <select id="team"><option value="">Todos os times</option></select>
 <label class="mu">Mín. 90s <input id="min" type="number" min="0" step=".5" value="1"></label>
 <span class="mu" id="count"></span>
 </div><div id="table"></div>
-<p class="mu">EPA de jogadores de linha calculado com a fórmula original. Posições ainda não mapeadas nesta fonte aparecem como “—”. A cobertura das estatísticas varia por temporada; veja as notas metodológicas do projeto.</p>
+<p class="mu">EPA de jogadores de linha calculado com a fórmula original. Posições ainda não mapeadas nesta fonte aparecem como “—”. A cobertura das estatísticas varia por temporada; veja as notas metodológicas do projeto. As temporadas 2023–2025 estão desativadas por enquanto, porque os dados defensivos de jogadores fora dos rankings do FotMob ainda estão incompletos.</p>
 </main>
 <script>
 const $=s=>document.querySelector(s),fmt=(v,n=2)=>v==null?'–':Number(v).toFixed(n),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

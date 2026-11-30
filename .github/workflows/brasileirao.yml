@@ -40,5 +40,5 @@ jobs:
         run: |
           git config user.name "epa-bot"
           git config user.email "epa-bot@users.noreply.github.com"
-          git add docs/data/brasileirao-2026.json docs/data/brasileirao-2025.json docs/data/brasileirao-2024.json docs/data/brasileirao-2023.json docs/projecao-brasileirao.json docs/data/resultados-continentais.json
+          git add docs/data/brasileirao-2026.json docs/data/brasileirao-2025.json docs/data/brasileirao-2024.json docs/data/brasileirao-2023.json docs/projecao-brasileirao.json docs/data/resultados-continentais.json data/fotmob/cache
           git diff --cached --quiet || (git commit -m "Atualiza EPA e projeção Brasileirão" && git push)

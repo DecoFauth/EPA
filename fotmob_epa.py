@@ -380,10 +380,11 @@ def disambiguate(epa_players):
                 p["name"] = p["full"] = (f'{p["name"]} ({p["pos"]})' if rodada == 0 else f'{p["name"]} #{idx[k]}')
 
 
-def process_season(client, season_name, league_id, out_dir, validate=0, fetch_missing=True, cache_ttl_days=None, snapshot=None):
-    raw=Path("data/fotmob/raw")/f"brasileirao_{season_name}"
+def process_season(client, season_name, league_id, out_dir, validate=0, fetch_missing=True, cache_ttl_days=None, snapshot=None, slug="brasileirao", competition="Brasileirão Série A"):
+    safe_season=str(season_name).replace("/","-")
+    raw=Path("data/fotmob/raw")/f"{slug}_{safe_season}"
     raw.mkdir(parents=True,exist_ok=True)
-    print(f"\n========== BRASILEIRÃO {season_name} ==========")
+    print(f"\n========== {competition.upper()} {season_name} ==========")
     print(f"[1/4] Identificando temporada {season_name}...")
     if snapshot is not None:
         if str(snapshot.get("seasonName")) != str(season_name) or int(snapshot.get("league", league_id)) != int(league_id):
@@ -431,9 +432,12 @@ def process_season(client, season_name, league_id, out_dir, validate=0, fetch_mi
     print("[3/4] Baixando tabela e resultados da temporada...")
     if snapshot is not None:
         overview_file=raw/"league_overview.json"
-        if not overview_file.exists():
+        if snapshot.get("overview"):
+            league=snapshot["overview"]
+        elif overview_file.exists():
+            league=json.loads(overview_file.read_text(encoding="utf-8"))
+        else:
             raise RuntimeError(f"Falta {overview_file} (tabela e calendário coletados no navegador).")
-        league=json.loads(overview_file.read_text(encoding="utf-8"))
     else:
         league=client.get("leagues",{"id":league_id,"season":season_name})
         (raw/"league_overview.json").write_text(json.dumps(league,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -472,7 +476,7 @@ def process_season(client, season_name, league_id, out_dir, validate=0, fetch_mi
         if p["fotmob_id"] in dc_ids:
             p["dc"] = 1
 
-    result.update({"competition":"Brasileirão Série A","season":str(season_name),"source":"FotMob","collection_mode":"browser_snapshot" if snapshot is not None else "api","snapshot_collected_at":(snapshot or {}).get("collectedAt"),
+    result.update({"competition":competition,"season":str(season_name),"source":"FotMob","collection_mode":"browser_snapshot" if snapshot is not None else "api","snapshot_collected_at":(snapshot or {}).get("collectedAt"),
         "source_league_id":league_id,"source_season_id":season_id,
         "methodology":"EPA original preservado; fonte e mapeamento dos dados FotMob.",
         "coverage":{"players_with_minutes":len(epa_players),"teams":len(rec),"team_results":"FotMob league table","defense_completed_from_player_page":completion["completed"],"defense_no_complete_data":completion["no_data"]},
@@ -480,7 +484,7 @@ def process_season(client, season_name, league_id, out_dir, validate=0, fetch_mi
         "Nomes repetidos no mesmo time ganham a posição ou um número, para não colidirem.",
         "effective_clearance ainda requer validação de equivalência com clearances do provedor anterior."]})
     out_dir.mkdir(parents=True,exist_ok=True)
-    outfile=out_dir/f"brasileirao-{season_name}.json"
+    outfile=out_dir/f"{slug}-{safe_season}.json"
     outfile.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print("[4/4] Concluído.")
     print(f"Arquivo: {outfile}")
@@ -492,6 +496,8 @@ def main():
     ap.add_argument("--season",default=None,help="Uma temporada (compatibilidade com versão anterior).")
     ap.add_argument("--seasons",default="2026,2025,2024,2023",help="Temporadas separadas por vírgula. Padrão: 2026,2025,2024,2023.")
     ap.add_argument("--league-id",type=int,default=LEAGUE_ID)
+    ap.add_argument("--league-slug",default="brasileirao",help="Prefixo dos arquivos de saída (ex.: bundesliga).")
+    ap.add_argument("--competition",default="Brasileirão Série A",help="Nome da competição gravado no JSON.")
     ap.add_argument("--delay",type=float,default=0.55)
     ap.add_argument("--out",type=Path,default=Path("docs/data"))
     ap.add_argument("--validate",type=int,default=0,help="Compara N jogadores presentes nos rankings com a página do jogador e imprime as razões.")
@@ -512,7 +518,7 @@ def main():
     ano_atual=datetime.now(timezone.utc).year
     for season in seasons:
         ttl=args.cache_ttl if str(season)==str(ano_atual) else None
-        completed.append(process_season(client,season,args.league_id,args.out,validate=args.validate,fetch_missing=not args.no_fetch_missing,cache_ttl_days=ttl,snapshot=snapshot))
+        completed.append(process_season(client,season,args.league_id,args.out,validate=args.validate,fetch_missing=not args.no_fetch_missing,cache_ttl_days=ttl,snapshot=snapshot,slug=args.league_slug,competition=args.competition))
     print("\n========== RESUMO GERAL ==========")
     for item in completed: print(f"{item['season']}: {item['players']} jogadores | {item['teams']} times | {item['games']} jogos/time")
     print(f"Temporadas concluídas: {len(completed)} de {len(seasons)}")

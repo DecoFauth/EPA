@@ -15,7 +15,7 @@ th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--bd)}th:nth
 th{background:var(--hi);cursor:pointer;user-select:none;font-size:12px}tbody tr:hover{background:var(--hi)}.n{color:var(--neg)}.b{font-weight:600}
 </style></head><body><main>
 <h1>Goleiros · gols evitados</h1>
-<div class="mu"><a href="index.html">← EPA dos jogadores</a> · <span id="up"></span></div>
+<div id="nav"></div><div class="mu"><span id="up">Carregando…</span></div>
 <div class="ctl"><select id="season"><option value="cur">2026/27 (atual)</option><option>2025-26</option><option>2024-25</option><option>2023-24</option><option>2022-23</option></select>
 <label class="mu">Mín. 90s <input id="min" type="number" min="0" step="1" value="5"></label><span class="mu" id="n"></span></div>
 <div id="t"></div>
@@ -39,4 +39,4 @@ function render(){
  $('#n').textContent=r.length+' goleiros';
 }
 $('#season').addEventListener('change',load);$('#min').addEventListener('input',render);load();
-</script></body></html>
+</script><script src="nav.js"></script></body></html>

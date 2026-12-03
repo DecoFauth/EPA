@@ -15,7 +15,7 @@ th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}th{background:var(--hi);cu
 .b{font-weight:700}.neg{color:var(--neg)}.bar{display:inline-block;height:8px;background:var(--ac);border-radius:4px;margin-right:6px;opacity:.7}
 </style></head><body><main>
 <h1>EPA · Brasileirão Série A</h1>
-<div class="mu"><a href="index.html">EPA dos jogadores</a> · <a href="projecao-brasileirao.html">Projeção dos times →</a> · <a href="bundesliga.html">Bundesliga →</a></div>
+<div id="nav"></div>
 <div class="mu" id="status">Carregando dados…</div>
 <div class="ctl">
 <select id="season"><option value="2026">2026 · Em andamento</option></select>
@@ -41,4 +41,4 @@ let mx=Math.max(...D.players.map(p=>p.epa),.001);
 $('#table').innerHTML='<table><thead><tr><th>#</th>'+cols.map(([c,l])=>`<th data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+rows.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td>${esc(p.pos)}</td><td>${fmt(p.n90,1)}</td><td>${fmt(p.oepa)}</td><td>${fmt(p.depa)}</td><td class="b"><span class="bar" style="width:${Math.max(0,p.epa/mx*55)}px"></span>${fmt(p.epa)}</td><td>${fmt(p.epa90,3)}</td><td class="${p.paa<0?'neg':''}">${fmt(p.paa,3)}</td></tr>`).join('')+'</tbody></table>';
 $('#count').textContent=rows.length+' jogadores';document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{let c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team','pos'].includes(c)?1:-1};render()})}
 ['q','team','min'].forEach(id=>$('#'+id).addEventListener('input',render));$('#season').addEventListener('change',load);load();
-</script></body></html>
+</script><script src="nav.js"></script></body></html>

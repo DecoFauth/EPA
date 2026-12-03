@@ -28,7 +28,7 @@ tbody tr:hover{background:var(--hi)}.b{font-weight:600}.z{color:var(--mu)}
 <p class="mu"><b>Classificação continental.</b> Libertadores (fase de grupos), Libertadores (fase preliminar) e Sul-Americana são calculadas em cada simulação considerando as vagas redistribuídas e os campeões continentais informados. As vagas na Libertadores seguem o regulamento da Copa do Brasil e os campeões continentais. A final de 2026 (Palmeiras × Grêmio, 6 de dezembro) é sorteada em cada simulação. Como o Palmeiras já está nos grupos, o Grêmio recebe a vaga se permanecer na Série A, e a tabela dá 7 vagas (G7); se o Grêmio for rebaixado, ele perde a vaga e a tabela dá 8 (G8). Z4 indica o risco de rebaixamento. As probabilidades são estimativas, não garantias.</p>
 </main>
 <script>
-const f=v=>v<.005?'<1%':Math.round(v*100)+'%';
+const f=v=>v===0?'0%':v<.005?'<1%':v>=.995&&v<1?'>99%':Math.round(v*100)+'%';
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pc=v=>(v>=1?'+':'')+Math.round((v-1)*100)+'%';
 (async()=>{

@@ -18,7 +18,7 @@ th{background:var(--hi);font-size:12px}tbody tr:hover{background:var(--hi)}.b{fo
 <p class="mu"><b>Como funciona.</b> Cada time recebe um rating de ataque e de defesa a partir do xG criado e sofrido, puxado para a média da liga quando há poucos jogos. Os ratings viram o número esperado de gols de cada jogo restante (distribuição de Poisson, com vantagem de mando medida na própria temporada), e a tabela final é simulada 5.000 vezes. A faixa é o intervalo de 80% dos pontos finais. Ataque e Defesa mostram a diferença para a média: defesa negativa = sofre menos xG que a média.</p>
 <p class="mu"><b>Quão confiável é.</b> No teste com as temporadas 2024/25 e 2025/26, nas rodadas 8, 11 e 15, o erro típico dos pontos finais foi de cerca de 9 pontos (RMSE 8,9), contra 11,5 de projetar pelo ritmo atual e 12,2 de assumir que o time faz a média da liga no resto da temporada. O modelo não conhece lesões, elenco, calendário fora da liga nem a força do time na temporada passada. Os ratings (k = 5) foram escolhidos nesses mesmos dados, então o erro real pode ser um pouco maior. Isto é uma estimativa, não uma previsão firme.</p>
 </main><script>
-const f=(v)=>v<.005?'<1%':Math.round(v*100)+'%',e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=(v)=>v===0?'0%':v<.005?'<1%':v>=.995&&v<1?'>99%':Math.round(v*100)+'%',e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pc=v=>(v>=1?'+':'')+Math.round((v-1)*100)+'%';
 (async()=>{try{const D=await(await fetch('projecao.json?v='+Date.now())).json();
 $up=document.getElementById('up');$up.textContent='Atualizado em '+new Date(D.updated).toLocaleString('pt-BR')+' · '+D.games+' jogos por time · '+D.sims+' simulações';

@@ -28,7 +28,7 @@ tbody tr:hover{background:var(--hi)}.b{font-weight:600}.z{color:var(--mu)}
 <p class="mu"><b>Vagas.</b> Liga dos Campeões: 1º ao 4º. Liga Europa: 5º e 6º (aproximação, sem considerar vagas extras de copas). 16º disputa a repescagem contra o 3º da 2. Bundesliga; 17º e 18º são rebaixados. As probabilidades são estimativas, não garantias.</p>
 </main>
 <script>
-const f=v=>v<.005?'<1%':Math.round(v*100)+'%';
+const f=v=>v===0?'0%':v<.005?'<1%':v>=.995&&v<1?'>99%':Math.round(v*100)+'%';
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pc=v=>(v>=1?'+':'')+Math.round((v-1)*100)+'%';
 (async()=>{

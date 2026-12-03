@@ -9,5 +9,10 @@
     "sulamericana_champion": "manual"
   },
   "libertadores_champion": "Palmeiras",
-  "sulamericana_champion": "Boca Juniors"
+  "sulamericana_champion": "Boca Juniors",
+  "copa_brasil_finalists": [
+    "Palmeiras",
+    "Grêmio"
+  ],
+  "notes": "Final da Copa do Brasil em 06/12/2026 (Mané Garrincha). Após o jogo, troque copa_brasil_finalists por copa_brasil_champion e copa_brasil_runner_up."
 }

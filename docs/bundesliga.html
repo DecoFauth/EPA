@@ -20,6 +20,7 @@ th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}th{background:var(--hi);cu
 <div class="ctl">
 <select id="season"><option value="2026-2027">2026/27 · Em andamento</option></select>
 <input id="q" type="search" placeholder="Buscar jogador">
+<select id="pos"><option value="">Todas as posições</option><option value="G:GK">Goleiros</option><option value="G:D">Defensores</option><option value="G:M">Meio-campistas</option><option value="G:A">Atacantes</option><optgroup label="Posição exata"><option>GK</option><option>CB</option><option>RB</option><option>LB</option><option>RWB</option><option>LWB</option><option>DM</option><option>CM</option><option>AM</option><option>RM</option><option>LM</option><option>RW</option><option>LW</option><option>ST</option></optgroup></select>
 <select id="team"><option value="">Todos os times</option></select>
 <label class="mu">Mín. 90s <input id="min" type="number" min="0" step=".5" value="1"></label>
 <span class="mu" id="count"></span>
@@ -28,16 +29,17 @@ th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}th{background:var(--hi);cu
 </main>
 <script>
 const $=s=>document.querySelector(s),fmt=(v,n=2)=>v==null?'–':Number(v).toFixed(n),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GRP={GK:['GK'],D:['CB','RB','LB','RWB','LWB','DF'],M:['DM','CM','AM','RM','LM','MF'],A:['RW','LW','ST','FW']};const okPos=(v,p)=>!v||(v.startsWith('G:')?GRP[v.slice(2)].includes(p):p===v);
 const cols=[['name','Jogador'],['team','Time'],['pos','Pos.'],['n90','90s'],['oepa','Ataque'],['depa','Defesa'],['epa','EPA'],['epa90','EPA/90'],['paa','PAA/90']];
 let D,sort={k:'epa',d:-1};
 async function load(){try{D=await(await fetch(`data/bundesliga-${$('#season').value}.json?v=${Date.now()}`)).json()}catch(e){$('#table').textContent='Não foi possível carregar os dados.';return}
 $('#status').textContent=`${D.competition} ${D.season} · ${D.games} jogos por time · ${D.players.length} jogadores · Atualizado em ${new Date(D.updated).toLocaleString('pt-BR')}`;
 $('#team').innerHTML='<option value="">Todos os times</option>'+[...new Set(D.players.map(p=>p.team))].sort().map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');render()}
 function render(){if(!D)return;let q=$('#q').value.toLowerCase(),tm=$('#team').value,mn=Number($('#min').value)||0,{k,d}=sort;
-let rows=D.players.filter(p=>(!q||(`${p.name} ${p.full}`).toLowerCase().includes(q))&&(!tm||p.team===tm)&&p.n90>=mn);
+let ps=$('#pos').value;let rows=D.players.filter(p=>(!q||(`${p.name} ${p.full}`).toLowerCase().includes(q))&&okPos(ps,p.pos)&&(!tm||p.team===tm)&&p.n90>=mn);
 rows.sort((a,b)=>{let x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*d});
 let mx=Math.max(...D.players.map(p=>p.epa),.001);
 $('#table').innerHTML='<table><thead><tr><th>#</th>'+cols.map(([c,l])=>`<th data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+rows.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td>${esc(p.pos)}</td><td>${fmt(p.n90,1)}</td><td>${fmt(p.oepa)}</td><td>${fmt(p.depa)}</td><td class="b"><span class="bar" style="width:${Math.max(0,p.epa/mx*55)}px"></span>${fmt(p.epa)}</td><td>${fmt(p.epa90,3)}</td><td class="${p.paa<0?'neg':''}">${fmt(p.paa,3)}</td></tr>`).join('')+'</tbody></table>';
 $('#count').textContent=rows.length+' jogadores';document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{let c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team','pos'].includes(c)?1:-1};render()})}
-['q','team','min'].forEach(id=>$('#'+id).addEventListener('input',render));$('#season').addEventListener('change',load);load();
+['q','pos','team','min'].forEach(id=>$('#'+id).addEventListener('input',render));$('#season').addEventListener('change',load);load();
 </script><script src="nav.js"></script></body></html>

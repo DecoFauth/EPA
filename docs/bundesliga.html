@@ -25,6 +25,7 @@ th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}th{background:var(--hi);cu
 <label class="mu">Mín. 90s <input id="min" type="number" min="0" step=".5" value="1"></label>
 <span class="mu" id="count"></span>
 </div><div id="table"></div>
+<p class="mu" id="repl"></p>
 <p class="mu">EPA de jogadores de linha calculado com a fórmula original, a partir de dados do FotMob. Goleiros não têm desarmes nem interceptações nos rankings e aparecem só com a parte ofensiva; veja a página de goleiros da Premier League para uma métrica própria. Só a temporada 2026/27 está disponível por enquanto.</p>
 </main>
 <script>
@@ -32,7 +33,7 @@ const $=s=>document.querySelector(s),fmt=(v,n=2)=>v==null?'–':Number(v).toFixe
 const GRP={GK:['GK'],D:['CB','RB','LB','RWB','LWB','DF'],M:['DM','CM','AM','RM','LM','MF'],A:['RW','LW','ST','FW']};const okPos=(v,p)=>!v||(v.startsWith('G:')?GRP[v.slice(2)].includes(p):p===v);
 const cols=[['name','Jogador'],['team','Time'],['pos','Pos.'],['n90','90s'],['oepa','Ataque'],['depa','Defesa'],['epa','EPA'],['epa90','EPA/90'],['paa','PAA/90']];
 let D,sort={k:'epa',d:-1};
-async function load(){try{D=await(await fetch(`data/bundesliga-${$('#season').value}.json?v=${Date.now()}`)).json()}catch(e){$('#table').textContent='Não foi possível carregar os dados.';return}
+async function load(){try{D=await(await fetch(`data/bundesliga-${$('#season').value}.json?v=${Date.now()}`)).json()}catch(e){$('#table').textContent='Não foi possível carregar os dados.';return}{const R=D.replacement,e=document.getElementById('repl');if(e)e.textContent=R?`PAA/90 = EPA/90 menos o nível de reposição da posição: EPA/90 médio dos jogadores de rodízio (1+ jogo de 90 e menos de 25% dos jogos). Nesta liga: defensores ${R.D.toFixed(3)}, meio-campistas ${R.M.toFixed(3)}, atacantes ${R.A.toFixed(3)}. Positivo = rende mais que um reserva da mesma posição. Goleiros ficam de fora.`:''}
 $('#status').textContent=`${D.competition} ${D.season} · ${D.games} jogos por time · ${D.players.length} jogadores · Atualizado em ${new Date(D.updated).toLocaleString('pt-BR')}`;
 $('#team').innerHTML='<option value="">Todos os times</option>'+[...new Set(D.players.map(p=>p.team))].sort().map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');render()}
 function render(){if(!D)return;let q=$('#q').value.toLowerCase(),tm=$('#team').value,mn=Number($('#min').value)||0,{k,d}=sort;

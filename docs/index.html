@@ -33,8 +33,9 @@ tbody tr:hover{background:var(--hi)}
 <span class="mu" id="n" style="align-self:center"></span>
 </div>
 <div id="t"></div>
+<p class="mu" id="repl"></p>
 <details><summary class="mu">Como o EPA é calculado</summary>
-<p class="mu">Cada jogador recebe uma nota de ataque (gols, assistências, xG, xA) e uma de defesa (desarmes, cortes, bloqueios e interceptações). O time tem um pool de vitórias-equivalentes (V + 0,33 × E), dividido meio a meio entre ataque e defesa. O jogador fica com a fatia proporcional à sua nota no time, e EPA = Win Shares × 3. PAA/90 = EPA/90 menos o nível de reposição (0,013). EPA/90 só aparece com pelo menos o mínimo de 90s. Dados: API do Fantasy Premier League, da temporada atual atualizados todo dia. Temporadas anteriores só entram se tiverem as mesmas estatísticas (desarmes e cortes+bloqueios+interceptações existem no FPL a partir de 2025/26).</p></details>
+<p class="mu">Cada jogador recebe uma nota de ataque (gols, assistências, xG, xA) e uma de defesa (desarmes, cortes, bloqueios e interceptações). O time tem um pool de vitórias-equivalentes (V + 0,33 × E), dividido meio a meio entre ataque e defesa. O jogador fica com a fatia proporcional à sua nota no time, e EPA = Win Shares × 3. PAA/90 = EPA/90 menos o nível de reposição da posição (veja a nota abaixo da tabela). EPA/90 só aparece com pelo menos o mínimo de 90s. Dados: API do Fantasy Premier League, da temporada atual atualizados todo dia. Temporadas anteriores só entram se tiverem as mesmas estatísticas (desarmes e cortes+bloqueios+interceptações existem no FPL a partir de 2025/26).</p></details>
 </main>
 <script>
 const $=s=>document.querySelector(s),f=(v,n=2)=>v==null?'–':v.toFixed(n);
@@ -42,7 +43,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const cols=[['name','Jogador'],['team','Time'],['pos','Pos'],['n90','90s'],['oepa','Ataque'],['depa','Defesa'],['epa','EPA'],['epa90','EPA/90'],['paa','PAA/90']];
 let D,sort={k:'epa',d:-1};
 async function load(){
- try{D=await(await fetch($('#season').value+'?v='+Date.now())).json()}catch(e){$('#t').innerHTML='<p class="mu" style="padding:12px">Não foi possível carregar os dados.</p>';return}
+ try{D=await(await fetch($('#season').value+'?v='+Date.now())).json()}catch(e){$('#t').innerHTML='<p class="mu" style="padding:12px">Não foi possível carregar os dados.</p>';return}{const R=D.replacement,e=document.getElementById('repl');if(e)e.textContent=R?`PAA/90 = EPA/90 menos o nível de reposição da posição: EPA/90 médio dos jogadores de rodízio (1+ jogo de 90 e menos de 25% dos jogos). Nesta liga: defensores ${R.D.toFixed(3)}, meio-campistas ${R.M.toFixed(3)}, atacantes ${R.A.toFixed(3)}. Positivo = rende mais que um reserva da mesma posição. Goleiros ficam de fora.`:''}
  $('#up').textContent='Atualizado em '+new Date(D.updated).toLocaleString('pt-BR')+' · até '+D.games+' jogos por time';
  $('#team').innerHTML='<option value="">Todos os times</option>'+[...new Set(D.players.map(p=>p.team))].sort().map(t=>`<option>${esc(t)}</option>`).join('');
  render();

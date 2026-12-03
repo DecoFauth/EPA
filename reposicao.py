@@ -1,0 +1,42 @@
+"""Nível de reposição por posição, para o PAA/90.
+
+Reposição = EPA/90 médio (ponderado pelos minutos) dos jogadores "de rodízio" da mesma
+posição: quem jogou pelo menos 1 jogo de 90 minutos, mas menos de 25% dos jogos da liga.
+PAA/90 = EPA/90 do jogador - reposição da posição dele.
+Posição com poucos jogadores de rodízio (menos de 8 ou menos de 5 jogos de 90 somados) usa
+todos os jogadores de linha como referência. Posição sem grupo ("—") também.
+"""
+GRUPOS = {"GK": "GK",
+          "DF": "D", "CB": "D", "RB": "D", "LB": "D", "RWB": "D", "LWB": "D",
+          "MF": "M", "DM": "M", "CM": "M", "AM": "M", "RM": "M", "LM": "M",
+          "FW": "A", "RW": "A", "LW": "A", "ST": "A"}
+ROTULO = {"D": "Defensores", "M": "Meio-campistas", "A": "Atacantes", "GK": "Goleiros", "TODOS": "Todos (jogadores de linha)"}
+FRACAO_ROTULO = 0.25   # "rodízio" = menos de 25% dos jogos
+MIN_JOGADORES, MIN_90S = 8, 5.0
+
+
+def _media(lista):
+    w = sum(p["n90"] for p in lista)
+    return (sum(p["epa"] for p in lista) / w) if w else None
+
+
+def aplicar(players, games):
+    """Preenche p['paa'] em cada jogador (lista de dicts do build) e devolve {grupo: reposição}."""
+    teto = FRACAO_ROTULO * games
+    linha = [p for p in players if p["epa90"] is not None and GRUPOS.get(p["pos"]) != "GK"]
+    rod = lambda lst: [p for p in lst if 1.0 <= p["n90"] < teto]
+    todos = _media(rod(linha)) or _media(linha) or 0.0
+    base = {"TODOS": todos}
+    for g in ("D", "M", "A"):
+        pool = [p for p in players if p["epa90"] is not None and GRUPOS.get(p["pos"]) == g]
+        r = rod(pool)
+        if len(r) >= MIN_JOGADORES and sum(p["n90"] for p in r) >= MIN_90S:
+            base[g] = _media(r)
+        else:
+            base[g] = todos
+    for p in players:
+        if p["epa90"] is None or GRUPOS.get(p["pos"]) == "GK":
+            p["paa"] = None   # goleiros são avaliados na página própria; o EPA de linha não os mede
+        else:
+            p["paa"] = round(p["epa90"] - base[GRUPOS.get(p["pos"], "TODOS")], 4)
+    return {k: round(v, 4) for k, v in base.items()}

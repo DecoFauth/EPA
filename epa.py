@@ -1,5 +1,6 @@
 """EPA: baixa os dados do Fantasy Premier League, calcula o EPA e grava docs/data.json."""
 import json, datetime, requests
+import reposicao
 
 W = dict(goals=.5, assists=.3, xg=.1, xa=.1, tkl=.3, clr=.23)  # clr = cortes + bloqueios + interceptações
 DRAW, OFF_SHARE, PTS, REPLACEMENT, MIN90 = .33, .5, 3, .013, 1.0
@@ -49,10 +50,12 @@ def build(players, rec):
         out.append({"name": p["name"], "full": p["full"], "pos": p["pos"], "team": p["team"],
                     "n90": round(p["n90"], 2), "oepa": round(oe, 3), "depa": round(de, 3), "epa": round(oe + de, 3),
                     "epa90": None if e90 is None else round(e90, 4),
-                    "paa": None if e90 is None else round(e90 - REPLACEMENT, 4)})
+                    "paa": None})
     out.sort(key=lambda x: -x["epa"])
+    games = max(sum(r) for r in rec.values())
+    repos = reposicao.aplicar(out, games)   # PAA/90 = EPA/90 - reposição da posição (ver reposicao.py)
     return {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
-            "games": max(sum(r) for r in rec.values()), "players": out}
+            "games": games, "replacement": repos, "players": out}
 
 
 def main():

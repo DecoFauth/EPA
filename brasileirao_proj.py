@@ -115,144 +115,62 @@ def classificar_vagas(ranking, resultados=None):
         if t is not None and t in elegiveis
     }
 
-    grupos = set(continentais)
-    preliminar = set()
+    # Vagas nacionais: 4 nos grupos e 1 na fase preliminar. Quem já tem vaga
+    # por outro caminho (campeões continentais, Copa do Brasil) não ocupa vaga
+    # nacional; ela desce para o próximo clube elegível.
+    cota_grupos = 4
+    cota_prelim = 1
 
-    # Quatro vagas de grupos pelo Brasileirão.
-    # Se um campeão continental estiver no G4, sua vaga nacional
-    # é redistribuída ao próximo clube elegível.
-    vagas_grupos_nacionais = 4
+    def vagas_nacionais(fixos_grupos, fixos_prelim, cg, cp):
+        grupos_n = []
+        for clube in elegiveis:
+            if len(grupos_n) < cg and clube not in fixos_grupos:
+                grupos_n.append(clube)
+        prelim_n = []
+        for clube in elegiveis:
+            if (len(prelim_n) < cp and clube not in fixos_grupos
+                    and clube not in fixos_prelim and clube not in grupos_n):
+                prelim_n.append(clube)
+        return grupos_n, prelim_n
 
-    for clube in elegiveis:
-        if clube in grupos:
-            continue
-        if vagas_grupos_nacionais > 0:
-            grupos.add(clube)
-            vagas_grupos_nacionais -= 1
+    fixos_grupos = set(continentais)
+    fixos_prelim = set()
+    grupos_n, prelim_n = vagas_nacionais(fixos_grupos, fixos_prelim, cota_grupos, cota_prelim)
 
-    # Uma vaga preliminar original pelo Brasileirão.
-    for clube in elegiveis:
-        if clube not in grupos:
-            preliminar.add(clube)
-            break
-
-    vagas_grupos_liberadas = 0
-    vagas_prelim_liberadas = 0
-
-    def preencher_grupos(quantidade):
-        nonlocal grupos
-        for _ in range(quantidade):
-            for clube in elegiveis:
-                if clube not in grupos and clube not in preliminar:
-                    grupos.add(clube)
-                    break
-
-    def preencher_preliminar(quantidade):
-        nonlocal preliminar
-        for _ in range(quantidade):
-            for clube in elegiveis:
-                if clube not in grupos and clube not in preliminar:
-                    preliminar.add(clube)
-                    break
-
-    # A Copa só pode ser distribuída quando campeão e vice
-    # são conhecidos.
+    # Copa do Brasil (REC Copa, art. 4º): campeão vai aos grupos e o vice à fase
+    # preliminar. §1º: se o campeão já tem grupos por outro caminho (título
+    # continental ou G4 do Brasileirão), a vaga direta passa ao vice e a vaga
+    # preliminar volta ao Brasileirão. §2º e §4º: quem estava na preliminar
+    # nacional usa a vaga da Copa e libera a nacional. §3º: vice já nos grupos
+    # devolve a vaga preliminar ao Brasileirão. Rebaixados não usam vagas.
+    # A Copa só é distribuída quando campeão e vice são conhecidos.
     if campeao_copa is not None and vice_copa is not None:
-
         campeao_elegivel = campeao_copa in elegiveis
         vice_elegivel = vice_copa in elegiveis
+        campeao_tem_grupos = campeao_copa in fixos_grupos or campeao_copa in grupos_n
+        vice_tem_grupos = vice_copa in fixos_grupos or vice_copa in grupos_n
 
-        campeao_em_grupos = campeao_copa in grupos
-        campeao_em_preliminar = campeao_copa in preliminar
-
-        vice_em_grupos = vice_copa in grupos
-        vice_em_preliminar = vice_copa in preliminar
-
-        # REC Copa, art. 4º, §8º:
-        # vice já tem vaga nos grupos por outra competição.
-        # As duas vagas da Copa retornam ao Brasileirão.
-        if vice_em_grupos:
-            vagas_grupos_liberadas += 1
-            vagas_prelim_liberadas += 1
-
-        # REC Copa, art. 4º, §7º:
-        # campeão não participa da Série A de 2027.
-        elif not campeao_elegivel:
-            if vice_elegivel:
-                grupos.add(vice_copa)
-
-                if vice_em_preliminar:
-                    preliminar.remove(vice_copa)
-                    vagas_prelim_liberadas += 1
-            else:
-                vagas_grupos_liberadas += 1
-
-            vagas_prelim_liberadas += 1
-
-        # REC Copa, art. 4º, §1º:
-        # campeão já tem grupos por título continental.
-        elif campeao_copa in continentais:
-            if vice_elegivel:
-                grupos.add(vice_copa)
-
-                if vice_em_preliminar:
-                    preliminar.remove(vice_copa)
-                    vagas_prelim_liberadas += 1
-            else:
-                vagas_grupos_liberadas += 1
-
-            # A vaga preliminar da Copa retorna ao Brasileirão.
-            vagas_prelim_liberadas += 1
-
-        # REC Brasileiro, art. 6º, §4º:
-        # campeão da Copa já ocupa vaga de grupos pelo Brasileirão.
-        elif campeao_em_grupos:
-            vagas_grupos_liberadas += 1
-
-            if vice_elegivel:
-                if vice_em_preliminar:
-                    # Vice usa a vaga da Copa; libera sua vaga nacional.
-                    vagas_prelim_liberadas += 1
-                else:
-                    preliminar.add(vice_copa)
-            else:
-                vagas_prelim_liberadas += 1
-
-        # REC Copa, art. 4º, §2º:
-        # campeão estava na vaga preliminar do Brasileirão.
-        # Usa a vaga direta da Copa e libera a vaga nacional.
-        elif campeao_em_preliminar:
-            preliminar.remove(campeao_copa)
-            grupos.add(campeao_copa)
-            vagas_prelim_liberadas += 1
-
-            if vice_elegivel:
-                if vice_em_preliminar:
-                    vagas_prelim_liberadas += 1
-                else:
-                    preliminar.add(vice_copa)
-            else:
-                vagas_prelim_liberadas += 1
-
-        # Distribuição normal das vagas da Copa.
+        if campeao_elegivel and not campeao_tem_grupos:
+            fixos_grupos.add(campeao_copa)
+            direta_para_vice = False
         else:
-            if campeao_elegivel:
-                grupos.add(campeao_copa)
-            else:
-                vagas_grupos_liberadas += 1
+            direta_para_vice = True
 
-            if vice_elegivel:
-                if vice_em_preliminar:
-                    # Vice usa a vaga da Copa e libera a nacional.
-                    vagas_prelim_liberadas += 1
-                else:
-                    preliminar.add(vice_copa)
+        if direta_para_vice:
+            cota_prelim += 1
+            if vice_elegivel and not vice_tem_grupos:
+                fixos_grupos.add(vice_copa)
             else:
-                vagas_prelim_liberadas += 1
+                cota_grupos += 1
+        else:
+            if vice_elegivel and not vice_tem_grupos:
+                fixos_prelim.add(vice_copa)
+            else:
+                cota_prelim += 1
 
-    # Redistribui as vagas liberadas, sem duplicar clubes.
-    preencher_grupos(vagas_grupos_liberadas)
-    preencher_preliminar(vagas_prelim_liberadas)
+    grupos_n, prelim_n = vagas_nacionais(fixos_grupos, fixos_prelim, cota_grupos, cota_prelim)
+    grupos = set(fixos_grupos) | set(grupos_n)
+    preliminar = (set(fixos_prelim) | set(prelim_n)) - grupos
 
     # Sul-Americana: seis melhores elegíveis fora da Libertadores.
     sulamericana = [
@@ -317,6 +235,21 @@ def project(done, left, T, k=K, basis=BASIS, sims=5000, seed=1, continental_resu
     rng = random.Random(seed)
     names = list(T)
 
+    # Final da Copa do Brasil ainda não disputada: sorteia o campeão em cada
+    # simulação (vitória no tempo normal + metade dos empates, que vão a
+    # prorrogação/pênaltis), para que as vagas da Copa entrem nas probabilidades.
+    finalistas = None
+    p_primeiro = 0.5
+    cr = continental_results or {}
+    if (cr.get("copa_brasil_finalists") and not cr.get("copa_brasil_champion")
+            and len(cr["copa_brasil_finalists"]) == 2
+            and all(f in T for f in cr["copa_brasil_finalists"])):
+        finalistas = list(cr["copa_brasil_finalists"])
+        f1, f2 = finalistas
+        mu_n = (mu_h + mu_a) / 2
+        pw_f, pd_f, _ = probs(mu_n * R[f1][0] * R[f2][1], mu_n * R[f2][0] * R[f1][1])
+        p_primeiro = pw_f + 0.5 * pd_f
+
     tit = {t: 0 for t in names}
     top4 = dict(tit)
     grupos = dict(tit)
@@ -349,7 +282,14 @@ def project(done, left, T, k=K, basis=BASIS, sims=5000, seed=1, continental_resu
             key=lambda t: (-p[t], -g[t], rng.random())
         )
 
-        vagas = classificar_vagas(ranking, continental_results)
+        res_sim = continental_results
+        if finalistas:
+            res_sim = dict(continental_results)
+            if rng.random() < p_primeiro:
+                res_sim["copa_brasil_champion"], res_sim["copa_brasil_runner_up"] = finalistas
+            else:
+                res_sim["copa_brasil_runner_up"], res_sim["copa_brasil_champion"] = finalistas
+        vagas = classificar_vagas(ranking, res_sim)
 
         grupos_sim = set(vagas["grupos"])
         libertadores_sim = set(vagas["libertadores"])
@@ -422,17 +362,17 @@ def test_classificacao():
         [ranking[4]]
     )
 
-    # Campeão da Copa no G4; vice na 5ª posição:
-    # vaga de grupos redistribuída, vice ocupa a preliminar da Copa,
-    # e a preliminar nacional duplicada volta à classificação.
+    # Campeão da Copa no G4; vice na 5ª posição (REC Copa, art. 4º, §1º):
+    # a vaga direta da Copa passa ao vice, que sai da preliminar nacional;
+    # a preliminar da Copa volta ao Brasileirão.
     check(
         "campeao da Copa no G4",
         {
             "copa_brasil_champion": ranking[0],
             "copa_brasil_runner_up": ranking[4],
         },
-        ranking[:4] + [ranking[5]],
-        [ranking[4], ranking[6]],
+        ranking[:5],
+        [ranking[5], ranking[6]],
     )
 
     # Campeão da Copa em 5º: usa a vaga direta da Copa.
@@ -446,16 +386,17 @@ def test_classificacao():
         [ranking[5], ranking[6]],
     )
 
-    # Vice já tem vaga nos grupos: as duas vagas da Copa retornam
-    # à classificação nacional, respeitando os já classificados.
+    # Vice já tem vaga nos grupos (REC Copa, art. 4º, §3º): só a vaga
+    # preliminar do vice retorna ao Brasileirão; o campeão, fora das vagas
+    # nacionais, usa a vaga direta da Copa.
     check(
         "vice da Copa no G4",
         {
             "copa_brasil_champion": ranking[9],
             "copa_brasil_runner_up": ranking[0],
         },
-        ranking[:4] + [ranking[5]],
-        [ranking[4], ranking[6]],
+        ranking[:4] + [ranking[9]],
+        [ranking[4], ranking[5]],
     )
 
     # Campeão continental no G4: vaga nacional redistribuída.
@@ -483,6 +424,29 @@ def test_classificacao():
         [ranking[4]],
     )
     assert "Boca Juniors" not in estrangeiro["libertadores"]
+
+    # Cenários divulgados para 2026: Palmeiras (2º, já no G4) e Grêmio (finalista).
+    # Palmeiras campeão e Grêmio fora do Z4: Grêmio nos grupos; 5º e 6º na preliminar.
+    check(
+        "Palmeiras campeao, Gremio a salvo",
+        {"copa_brasil_champion": ranking[1], "copa_brasil_runner_up": ranking[12]},
+        ranking[:4] + [ranking[12]],
+        [ranking[4], ranking[5]],
+    )
+    # Palmeiras campeão e Grêmio rebaixado: 5º nos grupos; 6º e 7º na preliminar.
+    check(
+        "Palmeiras campeao, Gremio rebaixado",
+        {"copa_brasil_champion": ranking[1], "copa_brasil_runner_up": ranking[17]},
+        ranking[:5],
+        [ranking[5], ranking[6]],
+    )
+    # Grêmio campeão e a salvo: Grêmio nos grupos; 5º e 6º na preliminar.
+    check(
+        "Gremio campeao, a salvo",
+        {"copa_brasil_champion": ranking[12], "copa_brasil_runner_up": ranking[1]},
+        ranking[:4] + [ranking[12]],
+        [ranking[4], ranking[5]],
+    )
 
     # Varredura combinatória: qualquer par de finalistas da Copa,
     # com diferentes campeões continentais ou sem campeões.

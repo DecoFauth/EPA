@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfis e jogadores similares</title>
+<style>
+:root{--bg:#fff;--fg:#14181f;--mu:#667085;--bd:#e4e7ec;--ac:#1f3864;--hi:#f5f7fa;--pos:#0f7b4f;--neg:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1319;--fg:#e8ebf0;--mu:#98a2b3;--bd:#262c36;--ac:#7aa2f7;--hi:#171c24;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:18px}h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}.mu{color:var(--mu);font-size:13px}
+a{color:var(--ac)}.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+input,select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:8px;font:inherit}
+#q{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--bd);border-radius:8px;padding:14px}
+.list{max-height:520px;overflow:auto;border:1px solid var(--bd);border-radius:8px}
+.list div{padding:7px 10px;border-bottom:1px solid var(--bd);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.list div:hover,.list div.on{background:var(--hi)}
+.tag{display:inline-block;background:var(--hi);border:1px solid var(--bd);border-radius:12px;padding:2px 9px;font-size:12px;margin:0 4px 4px 0}
+.row{display:grid;grid-template-columns:170px 1fr 34px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bar{height:9px;background:var(--hi);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.sim{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.sim:last-child{border:0}.b{font-weight:700}
+</style></head><body><main>
+<h1>Perfis e jogadores similares</h1>
+<div id="nav"></div>
+<div class="mu" id="status">Carregando…</div>
+<div class="ctl">
+<input id="q" type="search" placeholder="Buscar jogador">
+<select id="pos"><option value="">Todas as posições</option><option value="D">Defensores</option><option value="M">Meio-campistas</option><option value="F">Atacantes</option></select>
+<select id="liga"><option value="">Todas as ligas</option></select>
+<select id="arq"><option value="">Todos os arquétipos</option></select>
+</div>
+<div class="grid"><div class="list" id="list"></div><div class="card" id="card"><span class="mu">Escolha um jogador na lista.</span></div></div>
+<p class="mu">Percentis comparam o jogador com todos os jogadores da mesma posição em temporadas completas das cinco ligas (Brasileirão 2022–2026, Premier League e Bundesliga 2023/24–2025/26, La Liga e Serie A 2025/26). Arquétipos vêm de agrupamento estatístico por posição e a semelhança mede a distância entre os perfis de estatísticas por 90 minutos, comparando sempre temporadas completas. A validação usou jogadores em temporadas consecutivas: em cerca de metade dos casos o jogador reaparece entre os 5 mais parecidos consigo mesmo. Limitações: o contexto do time influencia os números, as ligas não têm o mesmo nível e não há dados de posição em campo. Temporadas parciais (2026/27) ficam marcadas e são mais instáveis. Dados de origem: SofaScore; só os resultados derivados são publicados.</p>
+</main>
+<script src="nav.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PN={D:'Defensor',M:'Meio-campista',F:'Atacante'};let D=[],by={};
+(async()=>{try{D=await(await fetch('data/perfis.json')).json()}catch(e){$('#status').textContent='Não foi possível carregar os dados.';return}
+D.sort((a,b)=>b.minutos-a.minutos);D.forEach(p=>by[p.nome+'|'+p.liga+'|'+p.temporada]=p);
+$('#status').textContent=`${D.length} jogadores com perfil · jogadores de linha com pelo menos 900 minutos em alguma temporada`;
+$('#liga').innerHTML+=[...new Set(D.map(p=>p.liga))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+$('#arq').innerHTML+=[...new Set(D.map(p=>p.arquetipo))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+['q','pos','liga','arq'].forEach(i=>$('#'+i).addEventListener('input',list));list()})();
+function list(){const q=$('#q').value.toLowerCase(),ps=$('#pos').value,lg=$('#liga').value,ar=$('#arq').value;
+const r=D.filter(p=>(!q||p.nome.toLowerCase().includes(q))&&(!ps||p.pos===ps)&&(!lg||p.liga===lg)&&(!ar||p.arquetipo===ar)).slice(0,300);
+$('#list').innerHTML=r.map(p=>`<div data-k="${esc(p.nome+'|'+p.liga+'|'+p.temporada)}"><span>${esc(p.nome)} <span class="mu">${esc(p.time)}</span></span><span class="mu">${esc(p.liga)} ${esc(p.temporada)}</span></div>`).join('')||'<div class="mu">Nenhum jogador encontrado.</div>';
+$('#list').querySelectorAll('div[data-k]').forEach(e=>e.onclick=()=>show(by[e.dataset.k],e))}
+function show(p,el){if(!p)return;document.querySelectorAll('#list .on').forEach(x=>x.classList.remove('on'));if(el)el.classList.add('on');
+$('#card').innerHTML=`<h2>${esc(p.nome)}</h2><div class="mu">${esc(p.time)} · ${esc(p.liga)} ${esc(p.temporada)} · ${p.minutos} min${p.parcial?' · temporada parcial':''}</div>
+<p><span class="tag">${PN[p.pos]}</span><span class="tag b">${esc(p.arquetipo)}</span></p>
+<h2>Percentil entre ${PN[p.pos].toLowerCase()}s</h2>${p.perfil.map(x=>`<div class="row"><span>${esc(x.stat)}</span><div class="bar"><i style="width:${x.pct}%"></i></div><b>${x.pct}</b></div>`).join('')}
+<h2 style="margin-top:14px">Jogadores parecidos</h2>${p.similares.map(s=>`<div class="sim" data-n="${esc(s.nome)}"><span>${esc(s.nome)} <span class="mu">${esc(s.time)} · ${esc(s.liga)} ${esc(s.temporada)}</span></span><b>${s.sim}%</b></div>`).join('')}`;
+$('#card').querySelectorAll('.sim').forEach(e=>e.onclick=()=>{const t=D.find(x=>x.nome===e.dataset.n);if(t)show(t)})}
+</script></body></html>

@@ -6,7 +6,8 @@
     br:{nome:'Brasileirão Série A',jog:'brasileirao.html',proj:'projecao-brasileirao.html'},
     bl:{nome:'Bundesliga',jog:'bundesliga.html',proj:'projecao-bundesliga.html'},
     ll:{nome:'La Liga',jog:'laliga.html',proj:'projecao-laliga.html'},
-    sa:{nome:'Serie A',jog:'serie-a.html',proj:'projecao-serie-a.html'}
+    sa:{nome:'Serie A',jog:'serie-a.html',proj:'projecao-serie-a.html'},
+    l1:{nome:'Ligue 1',jog:'ligue-1.html',proj:'projecao-ligue-1.html'}
   };
   var f=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   if(f==='premier-league.html')f='index.html';

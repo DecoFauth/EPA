@@ -4,7 +4,8 @@
   var L={
     pl:{nome:'Premier League',jog:'index.html',proj:'projecao.html',gol:'goleiros.html'},
     br:{nome:'Brasileirão Série A',jog:'brasileirao.html',proj:'projecao-brasileirao.html'},
-    bl:{nome:'Bundesliga',jog:'bundesliga.html',proj:'projecao-bundesliga.html'}
+    bl:{nome:'Bundesliga',jog:'bundesliga.html',proj:'projecao-bundesliga.html'},
+    ll:{nome:'La Liga',jog:'laliga.html',proj:'projecao-laliga.html'}
   };
   var f=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   if(f==='premier-league.html')f='index.html';

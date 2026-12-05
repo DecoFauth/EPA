@@ -27,7 +27,7 @@ input,select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);bor
 <div class="ctl">
 <input id="q" type="search" placeholder="Buscar jogador">
 <select id="pos"><option value="">Todas as posições</option><option value="D">Defensores</option><option value="M">Meio-campistas</option><option value="F">Atacantes</option></select>
-<select id="liga"><option value="">Todas as ligas</option></select>
+<select id="fliga"><option value="">Todas as ligas</option></select>
 <select id="arq"><option value="">Todos os arquétipos</option></select>
 </div>
 <div class="grid"><div class="list" id="list"></div><div class="card" id="card"><span class="mu">Escolha um jogador na lista.</span></div></div>
@@ -40,10 +40,10 @@ const PN={D:'Defensor',M:'Meio-campista',F:'Atacante'};let D=[],by={};
 (async()=>{try{D=await(await fetch('data/perfis.json')).json()}catch(e){$('#status').textContent='Não foi possível carregar os dados.';return}
 D.sort((a,b)=>b.minutos-a.minutos);D.forEach(p=>by[p.nome+'|'+p.liga+'|'+p.temporada]=p);
 $('#status').textContent=`${D.length} jogadores com perfil · jogadores de linha com pelo menos 900 minutos em alguma temporada`;
-$('#liga').innerHTML+=[...new Set(D.map(p=>p.liga))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+$("#fliga").innerHTML+=[...new Set(D.map(p=>p.liga))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
 $('#arq').innerHTML+=[...new Set(D.map(p=>p.arquetipo))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
-['q','pos','liga','arq'].forEach(i=>$('#'+i).addEventListener('input',list));list()})();
-function list(){const q=$('#q').value.toLowerCase(),ps=$('#pos').value,lg=$('#liga').value,ar=$('#arq').value;
+["q","pos","fliga","arq"].forEach(i=>$('#'+i).addEventListener('input',list));list()})();
+function list(){const q=$('#q').value.toLowerCase(),ps=$('#pos').value,lg=$("#fliga").value,ar=$('#arq').value;
 const r=D.filter(p=>(!q||p.nome.toLowerCase().includes(q))&&(!ps||p.pos===ps)&&(!lg||p.liga===lg)&&(!ar||p.arquetipo===ar)).slice(0,300);
 $('#list').innerHTML=r.map(p=>`<div data-k="${esc(p.nome+'|'+p.liga+'|'+p.temporada)}"><span>${esc(p.nome)} <span class="mu">${esc(p.time)}</span></span><span class="mu">${esc(p.liga)} ${esc(p.temporada)}</span></div>`).join('')||'<div class="mu">Nenhum jogador encontrado.</div>';
 $('#list').querySelectorAll('div[data-k]').forEach(e=>e.onclick=()=>show(by[e.dataset.k],e))}

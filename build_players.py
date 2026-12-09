@@ -84,6 +84,27 @@ for slug, label, files in LEAGUES:
                 pc=pc, pn=len(pools[g]['e90']) if g else 0,
                 name=p['name'], full=p.get('full') or p['name'], fid=p.get('fotmob_id')))
 
+# ---- Premier League via FPL não traz fotmob_id: casa com o FotMob por time + minutos (+ sobrenome)
+RAWD = os.path.join(ROOT, 'data', 'fotmob', 'estilo')
+_raw = {}
+for _e in entries:
+    if _e['fid'] or _e['l'] != 'premier-league':
+        continue
+    k = (_e['l'], _e['y'])
+    if k not in _raw:
+        p_ = os.path.join(RAWD, f"{_e['l']}-{_e['y']}-{_e['y'] + 1}.json")
+        _raw[k] = json.load(open(p_))['jogadores'] if os.path.exists(p_) else {}
+    mins = (_e['n90'] or 0) * 90
+    cand = []
+    for sid, j in _raw[k].items():
+        if norm(j['t'] or '') != norm(_e['t']) or abs((j.get('m') or 0) - mins) > max(25, .03 * mins):
+            continue
+        a = set(norm(j['n']).split()); b = set(norm(_e['full']).split()) | set(norm(_e['name']).split())
+        cand.append((len(a & b), -abs((j.get('m') or 0) - mins), int(sid)))
+    cand.sort(reverse=True)
+    if cand and (cand[0][0] > 0 or len(cand) == 1):
+        _e['fid'] = cand[0][2]
+
 # ---- identidade: fotmob_id; sem id, casa pelo nome completo (>=2 palavras) com um id único
 by_nn = collections.defaultdict(set)
 for e in entries:
@@ -99,7 +120,18 @@ for e in entries:
         ids = by_nn.get(nn, set()) if nn and len(nn.split()) >= 2 else set()
         e['pid'] = f"f{next(iter(ids))}" if len(ids) == 1 else 'n-' + (nn or 'x').replace(' ', '-') + '-' + e['l']
 
-# ---- perfis/similares (SofaScore) anexados por nome+liga+temporada
+# ---- estilo de jogo (FotMob): percentis, arquétipo e parecidos para todos com 300+ minutos
+import estilo_build
+LBL = {slug: label for slug, label, _ in LEAGUES}
+novo = estilo_build.build(entries)
+for e in entries:
+    if e['pid'].startswith('f') and e['pid'][1:].isdigit():
+        pf = novo.get((e['l'], e['y'], int(e['pid'][1:])))
+        if pf:
+            e['pf_new'] = {'a': pf['a'], 'p': pf['p'], 'par': pf['par'],
+                           's': [[n, LBL[l], estilo_build.season_short(y, l), t, sim, f'f{i}'] for n, l, y, t, sim, i in pf['s']]}
+
+# ---- perfis/similares (SofaScore, publicados antes; usados só quando não há estilo novo) anexados por nome+liga+temporada
 perfis = {}
 pf_path = os.path.join(DATA, 'perfis.json')
 if os.path.exists(pf_path):
@@ -129,6 +161,9 @@ def pf_find(e):
 
 
 for e in entries:
+    if 'pf_new' in e:
+        e['pf'] = e['pf_new']
+        continue
     r = pf_find(e)
     if r:
         e['pf'] = {'a': r.get('arquetipo'), 'p': [[x['stat'], x['pct']] for x in r.get('perfil', [])],

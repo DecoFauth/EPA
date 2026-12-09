@@ -105,8 +105,31 @@ pf_path = os.path.join(DATA, 'perfis.json')
 if os.path.exists(pf_path):
     for r in json.load(open(pf_path)):
         perfis[(norm(r['nome']), r['liga'], r['temporada'])] = r
+pf_idx = collections.defaultdict(list)
+for (nn, liga, temp), r in perfis.items():
+    pf_idx[(liga, temp)].append((nn, norm(r['time']), r))
+
+
+def pf_find(e):
+    cand = pf_idx.get((e['ll'], short_season(e['s'])), [])
+    names = {norm(e['full']), norm(e['name'])}
+    for nn, _, r in cand:  # nome idêntico
+        if nn in names:
+            return r
+    team = norm(e['t'])
+    toks = [set(n.split()) for n in names if n]
+    for nn, tm, r in cand:  # mesmo time e nomes compatíveis (ex.: "Gabriel dos Santos Magalhães" x "Gabriel Magalhães")
+        if tm != team and tm not in team and team not in tm:
+            continue
+        a = nn.split()
+        for t in toks:
+            if len(a) >= 2 and (set(a) <= t or (a[0] in t and a[-1] in t)):
+                return r
+    return None
+
+
 for e in entries:
-    r = perfis.get((norm(e['full']), e['ll'], short_season(e['s']))) or perfis.get((norm(e['name']), e['ll'], short_season(e['s'])))
+    r = pf_find(e)
     if r:
         e['pf'] = {'a': r.get('arquetipo'), 'p': [[x['stat'], x['pct']] for x in r.get('perfil', [])],
                    's': [[x['nome'], x['liga'], x['temporada'], x['time'], x['sim']] for x in r.get('similares', [])],

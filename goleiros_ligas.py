@@ -7,6 +7,7 @@ xG sofrido do goleiro = xG sofrido do time x (minutos do goleiro / minutos do ti
 Saída: docs/data/goleiros-<liga>.json  {"updated":..., "<temporada>": [goleiros]}
 """
 import json, os, subprocess, datetime, glob, re, sys
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(ROOT, 'docs', 'data')
@@ -25,12 +26,52 @@ def get(lid, sid, stat):
         return None
 
 
+SLUG = {'bundesliga': 'bundesliga', 'laliga': 'laliga', 'serie-a': 'serie', 'ligue-1': 'ligue-1', 'belgica': 'first-division', 'brasileirao': 'serie'}
+
+
+def page(url):
+    t = subprocess.run(['curl', '-sSL', '--compressed', '-A', 'Mozilla/5.0', url], capture_output=True, text=True).stdout
+    m = re.search(r'__NEXT_DATA__[^>]*>(.*?)</script>', t, re.S)
+    return json.loads(m.group(1))['props']['pageProps'] if m else None
+
+
+def match_gks(url):
+    """Goleiros de uma partida: {id: (nome, time, minutos, defesas, gols sofridos)}."""
+    pp = page('https://www.fotmob.com' + url.split('#')[0])
+    res = {}
+    for v in ((pp or {}).get('content', {}).get('playerStats') or {}).values():
+        if not v.get('isGoalkeeper') or not v.get('stats'):
+            continue
+        top = v['stats'][0]['stats']
+        g = lambda k: (top.get(k) or {}).get('stat', {}).get('value') or 0
+        if g('Minutes played'):
+            res[v['id']] = (v['name'], v['teamId'], g('Minutes played'), g('Saves'), g('Goals conceded'))
+    return res
+
+
+def team_gks(lig, lid, season_param, team_ids):
+    """Soma, jogo a jogo, minutos/defesas/gols sofridos dos goleiros dos times pedidos."""
+    pp = page(f'https://www.fotmob.com/leagues/{lid}/overview/{SLUG[lig]}?season={season_param}')
+    if not pp:
+        return {}
+    ms = [m for m in pp['fixtures']['allMatches'] if m['status'].get('finished') and
+          (int(m['home']['id']) in team_ids or int(m['away']['id']) in team_ids)]
+    tot = {}
+    with ThreadPoolExecutor(8) as ex:
+        for r in ex.map(lambda m: match_gks(m['pageUrl']), ms):
+            for pid, (nm, tid, mins, sv, gc) in r.items():
+                if tid in team_ids:
+                    a = tot.setdefault(pid, [nm, tid, 0, 0, 0])
+                    a[2] += mins; a[3] += sv; a[4] += gc
+    return tot
+
+
 def season_label(path):
     m = re.search(r'-(\d{4})(?:-(\d{4}))?\.json$', path)
     return f'{m.group(1)}-{m.group(2)}' if m.group(2) else m.group(1)
 
 
-def build(lid, sid):
+def build(lid, sid, lig=None, season_param=None):
     gc, sv, tx = get(lid, sid, 'goals_conceded'), get(lid, sid, 'saves'), get(lid, sid, 'expected_goals_conceded_team')
     cs = get(lid, sid, 'clean_sheet') or []
     if not (gc and tx):
@@ -50,19 +91,24 @@ def build(lid, sid):
         out.append({'name': r['ParticipantName'], 'team': r['TeamName'] if 'TeamName' in r else str(tid), 'n90': round(n90, 2),
                     'saves': int(saves.get(r['ParticiantId'], 0)), 'gc': g, 'xgc': round(xgc, 2), 'prev': round(prev, 2),
                     'adj': round(38 * prev / (n90 + GK_K), 2), 'fotmob_id': r['ParticiantId']})
-    # Goleiros que o ranking de gols sofridos omite (poucos minutos ou minutos divididos): entram só com minutos e xG sofrido
+    # Goleiros que o ranking de gols sofridos omite (poucos minutos ou minutos divididos): somados jogo a jogo
     have = {o['fotmob_id'] for o in out}
-    tmin = {}
-    for r in cs:
-        tmin[r['TeamId']] = tmin.get(r['TeamId'], 0) + (r['MinutesPlayed'] or 0)
-    for r in cs:
-        tid, mins = r['TeamId'], r['MinutesPlayed']
-        if r['ParticiantId'] in have or tid not in teams or not mins:
-            continue
-        xga, mp = teams[tid]
-        out.append({'name': r['ParticipantName'], 'team': r.get('TeamName', str(tid)), 'n90': round(mins / 90, 2), 'saves': None,
-                    'gc': None, 'xgc': round(xga * mins / max(mp * 90, tmin[tid]), 2) if mp else None, 'prev': None, 'adj': None,
-                    'fotmob_id': r['ParticiantId']})
+    miss = [r for r in cs if r['ParticiantId'] not in have and r['TeamId'] in teams and r['MinutesPlayed']]
+    if miss and lig:
+        tids = {r['TeamId'] for r in miss}
+        tot = team_gks(lig, lid, season_param, tids)
+        tmin = {}
+        for pid, (nm, tid, mins, sv, g) in tot.items():
+            tmin[tid] = tmin.get(tid, 0) + mins
+        names = {r['TeamId']: r.get('TeamName', str(r['TeamId'])) for r in cs}
+        for pid, (nm, tid, mins, sv, g) in tot.items():
+            if pid in have or mins < 1:
+                continue
+            xga, mp = teams[tid]
+            xgc = xga * mins / max(mp * 90, tmin[tid])
+            out.append({'name': nm, 'team': names.get(tid, str(tid)), 'n90': round(mins / 90, 2), 'saves': int(sv), 'gc': int(g),
+                        'xgc': round(xgc, 2), 'prev': round(xgc - g, 2), 'adj': round(38 * (xgc - g) / (mins / 90 + GK_K), 2),
+                        'fotmob_id': pid})
     return sorted(out, key=lambda x: (x['adj'] is None, -(x['adj'] or 0)))
 
 
@@ -70,8 +116,9 @@ for lig in (sys.argv[1:] or LIGAS):
     res = {'updated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='minutes')}
     for p in sorted(glob.glob(os.path.join(D, f'{lig}-[0-9]*.json')), reverse=True):
         meta = json.load(open(p))
-        lst = build(meta['source_league_id'], meta['source_season_id'])
-        lab = season_label(p)
+        sp = lab_ = season_label(p)
+        lst = build(meta['source_league_id'], meta['source_season_id'], lig, sp.replace('-', '%2F'))
+        lab = sp
         print(lig, lab, None if lst is None else len(lst))
         if lst:
             res[lab] = lst

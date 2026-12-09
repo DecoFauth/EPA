@@ -14,7 +14,7 @@
   if(f==='premier-league.html')f='index.html';
   var liga='pl',aba='jog';
   Object.keys(L).forEach(function(k){['jog','proj','gol'].forEach(function(a){if(L[k][a]===f){liga=k;aba=a;}});});
-  var perfis=f==='perfis.html';
+  var jogp=f==='jogador.html',perfis=f==='perfis.html'||jogp;
   if(perfis)aba='';
   document.body.classList.add(aba==='proj'?'proj':aba==='gol'?'gk':'jog');
 
@@ -42,7 +42,8 @@
   var el=document.getElementById('nav');if(!el)return;
   var x='';
   abas.forEach(function(a){if(L[liga][a[0]])x+='<a href="'+L[liga][a[0]]+'"'+(a[0]===aba&&!perfis?' class="on"':'')+'>'+a[1]+'</a>';});
-  x+='<a href="perfis.html"'+(perfis?' class="on"':'')+'>Perfis e similares</a>';
+  x+='<a href="perfis.html"'+(perfis&&!jogp?' class="on"':'')+'>Perfis e similares</a>';
+  x+='<a href="jogador.html"'+(jogp?' class="on"':'')+'>Buscar jogador</a>';
   el.innerHTML=x;
 
   // Marca tabelas com coluna de posição (#) para o estilo congelar a coluna certa

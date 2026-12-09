@@ -7,8 +7,7 @@
 <div id="nav"></div>
 <div class="mu" id="status">Carregando dados…</div>
 <div class="ctl">
-<select id="season"><option value="2026">2026 · Em andamento</option></select>
-<!-- Temporadas anteriores desativadas por enquanto (defesa incompleta para jogadores fora dos rankings do FotMob). Para reativar, volte as opções: <option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option> -->
+<select id="season"><option value="2026">2026 · Em andamento</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
 <input id="q" type="search" placeholder="Buscar jogador">
 <select id="pos"><option value="">Todas as posições</option><option value="G:GK">Goleiros</option><option value="G:D">Defensores</option><option value="G:M">Meio-campistas</option><option value="G:A">Atacantes</option><optgroup label="Posição exata"><option>GK</option><option>CB</option><option>RB</option><option>LB</option><option>RWB</option><option>LWB</option><option>DM</option><option>CM</option><option>AM</option><option>RM</option><option>LM</option><option>RW</option><option>LW</option><option>ST</option></optgroup></select>
 <select id="team"><option value="">Todos os times</option></select>
@@ -16,6 +15,7 @@
 <span class="mu" id="count"></span>
 </div><div id="table"></div>
 <p class="mu" id="repl"></p>
+<p class="mu">Nas temporadas 2023 a 2025, o Ataque é completo, mas a Defesa fica incompleta para jogadores que não aparecem nos rankings de desarmes, cortes e interceptações do FotMob; o EPA desses jogadores tende a ser subestimado.</p>
 <p class="mu">EPA de jogadores de linha calculado com a fórmula original. Posições ainda não mapeadas nesta fonte aparecem como “—”. A cobertura das estatísticas varia por temporada; veja as notas metodológicas do projeto. As temporadas 2023–2025 estão desativadas por enquanto, porque os dados defensivos de jogadores fora dos rankings do FotMob ainda estão incompletos.</p>
 </main>
 <script>

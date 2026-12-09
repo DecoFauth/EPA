@@ -2,25 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Perfis e jogadores similares</title>
-<style>
-:root{--bg:#fff;--fg:#14181f;--mu:#667085;--bd:#e4e7ec;--ac:#1f3864;--hi:#f5f7fa;--pos:#0f7b4f;--neg:#b42318}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1319;--fg:#e8ebf0;--mu:#98a2b3;--bd:#262c36;--ac:#7aa2f7;--hi:#171c24;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:auto;padding:18px}h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}.mu{color:var(--mu);font-size:13px}
-a{color:var(--ac)}.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-input,select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:8px;font:inherit}
-#q{flex:1;min-width:200px}
-.grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.card{border:1px solid var(--bd);border-radius:8px;padding:14px}
-.list{max-height:520px;overflow:auto;border:1px solid var(--bd);border-radius:8px}
-.list div{padding:7px 10px;border-bottom:1px solid var(--bd);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
-.list div:hover,.list div.on{background:var(--hi)}
-.tag{display:inline-block;background:var(--hi);border:1px solid var(--bd);border-radius:12px;padding:2px 9px;font-size:12px;margin:0 4px 4px 0}
-.row{display:grid;grid-template-columns:170px 1fr 34px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
-.bar{height:9px;background:var(--hi);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
-.sim{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);cursor:pointer}
-.sim:last-child{border:0}.b{font-weight:700}
-</style></head><body><main>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site.css"><meta name="theme-color" content="#0B3B2E"></head><body><main>
 <h1>Perfis e jogadores similares</h1>
 <div id="nav"></div>
 <div class="mu" id="status">Carregando…</div>

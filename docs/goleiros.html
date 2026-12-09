@@ -31,5 +31,5 @@ function render(){
  document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team'].includes(c)?1:-1};render()});
  $('#n').textContent=r.length+' goleiros';
 }
-if(LG!=='premier-league')$('#nota2').textContent='Nesta liga o xG sofrido vem do FotMob: é o xG sofrido pelo time, distribuído pelos minutos do goleiro em campo. Goleiros que o FotMob não inclui no ranking de gols sofridos (em geral, quem dividiu minutos com outros) aparecem só com minutos e xG sofrido; gols sofridos e gols evitados ficam em branco. Na Pro League, as temporadas incluem os playoffs.';$('#season').addEventListener('change',load);$('#min').addEventListener('input',render);load();
+if(LG!=='premier-league')$('#nota2').textContent='Nesta liga o xG sofrido vem do FotMob: é o xG sofrido pelo time, distribuído pelos minutos do goleiro em campo. Goleiros que o ranking do FotMob omite (em geral, quem dividiu minutos com outros) são somados jogo a jogo a partir das partidas. Na Pro League, as temporadas incluem os playoffs.';$('#season').addEventListener('change',load);$('#min').addEventListener('input',render);load();
 </script><script src="nav.js"></script></body></html>

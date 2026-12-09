@@ -2,17 +2,18 @@
   "season": 2026,
   "manual_overrides": {
     "libertadores_champion": "Palmeiras",
-    "sulamericana_champion": "Boca Juniors"
+    "sulamericana_champion": "Boca Juniors",
+    "copa_brasil_champion": "Palmeiras",
+    "copa_brasil_runner_up": "Grêmio"
   },
   "sources": {
     "libertadores_champion": "manual",
-    "sulamericana_champion": "manual"
+    "sulamericana_champion": "manual",
+    "copa_brasil_champion": "manual",
+    "copa_brasil_runner_up": "manual"
   },
   "libertadores_champion": "Palmeiras",
   "sulamericana_champion": "Boca Juniors",
-  "copa_brasil_finalists": [
-    "Palmeiras",
-    "Grêmio"
-  ],
-  "notes": "Final da Copa do Brasil em 06/12/2026 (Mané Garrincha). Após o jogo, troque copa_brasil_finalists por copa_brasil_champion e copa_brasil_runner_up."
+  "copa_brasil_champion": "Palmeiras",
+  "copa_brasil_runner_up": "Grêmio"
 }

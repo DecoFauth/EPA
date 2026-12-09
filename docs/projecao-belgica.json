@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-05T21:27+00:00",
+  "updated": "2026-12-09T20:52+00:00",
   "competition": "Pro League",
   "season": "2026/2027",
   "games": 13,
   "sims": 5000,
   "teams": [
     {
-      "team": "Union Saint-Gilloise",
+      "team": "Union St.Gilloise",
       "j": 13,
       "pts": 35,
       "gd": 26,
@@ -230,7 +230,7 @@
       "dfn": 0.987
     },
     {
-      "team": "Beveren",
+      "team": "SK Beveren",
       "j": 13,
       "pts": 14,
       "gd": -9,

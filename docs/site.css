@@ -135,3 +135,10 @@ details[open] summary::before{transform:rotate(45deg)}
   th,td{padding:8px 10px}.row{grid-template-columns:120px 1fr 32px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ctl.xf{margin-top:-6px}
+.ctl.xf input[type=number]{width:72px}
+.ctl .chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ctl .chk input{width:16px;height:16px;accent-color:var(--ac)}
+#f_clr{height:40px;padding:0 14px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--fg);font:inherit;cursor:pointer}
+#f_clr:hover{border-color:var(--ac)}

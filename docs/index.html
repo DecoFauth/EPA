@@ -33,7 +33,7 @@ async function load(){
 function init(){['q','pos','team','min'].forEach(i=>$('#'+i).addEventListener('input',render));$('#season').addEventListener('change',load);load()}
 function render(){
  const q=$('#q').value.toLowerCase(),pos=$('#pos').value,tm=$('#team').value,mn=+$('#min').value||0,{k,d}=sort;
- const r=D.players.filter(p=>(!q||(p.full+' '+p.name).toLowerCase().includes(q))&&(!pos||p.pos===pos)&&(!tm||p.team===tm)&&p.n90>=mn);
+ const r=D.players.filter(p=>(!q||(p.full+' '+p.name).toLowerCase().includes(q))&&(!pos||p.pos===pos)&&(!tm||p.team===tm)&&p.n90>=mn&&(!window.XF||XF(p)));
  r.sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*d});
  const mx=Math.max(...D.players.map(p=>p.epa),.001);
  $('#t').innerHTML='<table><thead><tr><th>#</th>'+cols.map(([c,l])=>`<th data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
@@ -42,4 +42,4 @@ function render(){
  $('#n').textContent=r.length+' jogadores';
 }
 init();
-</script><script src="nav.js"></script></body></html>
+</script><script src="nav.js"></script><script src="filters.js"></script></body></html>

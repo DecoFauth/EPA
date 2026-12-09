@@ -37,7 +37,7 @@ def page(url):
 
 def match_gks(url):
     """Goleiros de uma partida: {id: (nome, time, minutos, defesas, gols sofridos)}."""
-    pp = page('https://www.fotmob.com' + url.split('#')[0])
+    pp = page('https://www.fotmob.com/match/' + url.split('#')[1])
     res = {}
     for v in ((pp or {}).get('content', {}).get('playerStats') or {}).values():
         if not v.get('isGoalkeeper') or not v.get('stats'):

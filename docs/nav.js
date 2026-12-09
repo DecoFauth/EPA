@@ -3,17 +3,19 @@
 (function(){
   var L={
     pl:{nome:'Premier League',jog:'index.html',proj:'projecao.html',gol:'goleiros.html'},
-    br:{nome:'Brasileirão Série A',curto:'Brasileirão',jog:'brasileirao.html',proj:'projecao-brasileirao.html'},
-    bl:{nome:'Bundesliga',jog:'bundesliga.html',proj:'projecao-bundesliga.html'},
-    ll:{nome:'La Liga',jog:'laliga.html',proj:'projecao-laliga.html'},
-    sa:{nome:'Serie A',jog:'serie-a.html',proj:'projecao-serie-a.html'},
-    l1:{nome:'Ligue 1',jog:'ligue-1.html',proj:'projecao-ligue-1.html'},
-    be:{nome:'Pro League (Bélgica)',curto:'Pro League',jog:'belgica.html',proj:'projecao-belgica.html'}
+    br:{nome:'Brasileirão Série A',curto:'Brasileirão',jog:'brasileirao.html',proj:'projecao-brasileirao.html',gol:'goleiros.html?l=brasileirao'},
+    bl:{nome:'Bundesliga',jog:'bundesliga.html',proj:'projecao-bundesliga.html',gol:'goleiros.html?l=bundesliga'},
+    ll:{nome:'La Liga',jog:'laliga.html',proj:'projecao-laliga.html',gol:'goleiros.html?l=laliga'},
+    sa:{nome:'Serie A',jog:'serie-a.html',proj:'projecao-serie-a.html',gol:'goleiros.html?l=serie-a'},
+    l1:{nome:'Ligue 1',jog:'ligue-1.html',proj:'projecao-ligue-1.html',gol:'goleiros.html?l=ligue-1'},
+    be:{nome:'Pro League (Bélgica)',curto:'Pro League',jog:'belgica.html',proj:'projecao-belgica.html',gol:'goleiros.html?l=belgica'}
   };
   var f=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   if(f==='premier-league.html')f='index.html';
   var liga='pl',aba='jog';
+  var SLUG={'premier-league':'pl',brasileirao:'br',bundesliga:'bl',laliga:'ll','serie-a':'sa','ligue-1':'l1',belgica:'be'};
   Object.keys(L).forEach(function(k){['jog','proj','gol'].forEach(function(a){if(L[k][a]===f){liga=k;aba=a;}});});
+  if(f==='goleiros.html'){liga=SLUG[new URLSearchParams(location.search).get('l')]||'pl';aba='gol';}
   var jogp=f==='jogador.html',perfis=f==='perfis.html'||jogp;
   if(perfis)aba='';
   document.body.classList.add(aba==='proj'?'proj':aba==='gol'?'gk':'jog');

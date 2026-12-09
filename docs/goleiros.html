@@ -5,18 +5,22 @@
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site.css"><meta name="theme-color" content="#0B3B2E"></head><body><main>
 <h1>Goleiros · gols evitados</h1>
 <div id="nav"></div><div class="mu"><span id="up">Carregando…</span></div>
-<div class="ctl"><select id="season"><option value="cur">2026/27 (atual)</option><option>2025-26</option><option>2024-25</option><option>2023-24</option><option>2022-23</option></select>
+<div class="ctl"><select id="season"></select>
 <label class="mu">Mín. 90s <input id="min" type="number" min="0" step="1" value="5"></label><span class="mu" id="n"></span></div>
 <div id="t"></div>
 <p class="mu"><b>Gols evitados</b> = xG sofrido − gols sofridos, com o goleiro em campo. Positivo = sofreu menos gols do que os chutes esperavam. <b>Ajustado (38 jogos)</b> encolhe esse valor para zero conforme há poucos minutos, porque o indicador varia muito de um ano para o outro (correlação ano a ano de cerca de 0,18 entre 2022/23 e 2025/26, em poucos goleiros). Mistura o efeito do goleiro com o da defesa à frente dele: o FPL não traz a qualidade da finalização (PSxG). Use como indício, não como veredito.</p>
+<p class="mu" id="nota2"></p>
 </main><script>
 const $=s=>document.querySelector(s),f=(v,n=2)=>v==null?'–':v.toFixed(n),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cols=[['name','Goleiro'],['team','Time'],['n90','90s'],['saves','Defesas'],['gc','Gols sofridos'],['xgc','xG sofrido'],['prev','Gols evitados'],['adj','Ajustado (38 jogos)']];
 let G=[],sort={k:'adj',d:-1};
+const LG=new URLSearchParams(location.search).get('l')||'premier-league';
+const EU=['2026-2027','2025-2026','2024-2025','2023-2024'],SEAS=LG==='premier-league'?[['cur','2026/27 (atual)'],['2025-26','2025/26'],['2024-25','2024/25'],['2023-24','2023/24'],['2022-23','2022/23']]:LG==='brasileirao'?[['2026','2026 (em andamento)'],['2025','2025'],['2024','2024'],['2023','2023']]:EU.map((y,i)=>[y,y.replace('-','/').replace(/\/20/,'/')+(i?'':' (atual)')]);
+$('#season').innerHTML=SEAS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
 async function load(){
  const v=$('#season').value;
- try{if(v==='cur'){const D=await(await fetch('data.json?v='+Date.now())).json();G=D.gks||[];$('#up').textContent='Atualizado em '+new Date(D.updated).toLocaleString('pt-BR')}
- else{const j=await(await fetch('data/goleiros.json?v='+Date.now())).json();G=j[v]||[];$('#up').textContent='Temporada '+v.replace('-','/')}}
+ try{if(LG==='premier-league'&&v==='cur'){const D=await(await fetch('data.json?v='+Date.now())).json();G=D.gks||[];$('#up').textContent='Atualizado em '+new Date(D.updated).toLocaleString('pt-BR')}
+ else{const j=await(await fetch(`data/${LG==='premier-league'?'goleiros':'goleiros-'+LG}.json?v=${Date.now()}`)).json();G=j[v]||[];$('#up').textContent=LG==='premier-league'?'Temporada '+v.replace('-','/'):'Atualizado em '+new Date(j.updated).toLocaleString('pt-BR')}}
  catch(e){G=[];}
  render();
 }
@@ -27,5 +31,5 @@ function render(){
  document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team'].includes(c)?1:-1};render()});
  $('#n').textContent=r.length+' goleiros';
 }
-$('#season').addEventListener('change',load);$('#min').addEventListener('input',render);load();
+if(LG!=='premier-league')$('#nota2').textContent='Nesta liga o xG sofrido vem do FotMob: é o xG sofrido pelo time, distribuído pelos minutos do goleiro em campo. Só entram os goleiros que aparecem nos rankings do FotMob (em geral, os titulares). Na Pro League, as temporadas incluem os playoffs.';$('#season').addEventListener('change',load);$('#min').addEventListener('input',render);load();
 </script><script src="nav.js"></script></body></html>

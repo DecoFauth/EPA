@@ -30,6 +30,6 @@ let ps=$('#pos').value;let rows=D.players.filter(p=>(!q||(`${p.name} ${p.full}`)
 rows.sort((a,b)=>{let x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*d});
 let mx=Math.max(...D.players.map(p=>p.epa),.001);
 $('#table').innerHTML='<table><thead><tr><th>#</th>'+cols.map(([c,l])=>`<th data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+rows.map((p,i)=>`<tr><td>${i+1}</td><td><a class="pn" href="jogador.html?${p.fotmob_id?'id=f'+p.fotmob_id:'q='+encodeURIComponent(p.full||p.name)}">${esc(p.name)}</a></td><td>${esc(p.team)}</td><td>${esc(p.pos)}</td><td>${fmt(p.n90,1)}</td><td>${fmt(p.oepa)}</td><td>${fmt(p.depa)}</td><td class="b"><span class="bar" style="width:${Math.max(0,p.epa/mx*55)}px"></span>${fmt(p.epa)}</td><td>${fmt(p.epa90,3)}</td><td class="${p.paa<0?'neg':''}">${fmt(p.paa,3)}</td></tr>`).join('')+'</tbody></table>';
-$('#count').textContent=rows.length+' jogadores';document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{let c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team','pos'].includes(c)?1:-1};render()})}
+$('#count').textContent=rows.length+' jogadores';window.EPADist&&EPADist.update(rows);document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{let c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team','pos'].includes(c)?1:-1};render()})}
 ['q','pos','team','min'].forEach(id=>$('#'+id).addEventListener('input',render));$('#season').addEventListener('change',load);load();
-</script><script src="nav.js"></script><script src="filters.js"></script></body></html>
+</script><script src="nav.js"></script><script src="filters.js"></script><script src="dist.js"></script></body></html>

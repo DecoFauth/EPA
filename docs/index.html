@@ -39,7 +39,7 @@ function render(){
  $('#t').innerHTML='<table><thead><tr><th>#</th>'+cols.map(([c,l])=>`<th data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
  r.map((p,i)=>`<tr><td>${i+1}</td><td><a class="pn" href="jogador.html?${p.fotmob_id?'id=f'+p.fotmob_id:'q='+encodeURIComponent(p.full||p.name)}">${esc(p.name)}</a></td><td>${esc(p.team)}</td><td>${p.pos}</td><td>${f(p.n90,1)}</td><td>${f(p.oepa)}</td><td>${f(p.depa)}</td><td class="b"><span class="bar" style="width:${Math.max(0,p.epa/mx*60)}px"></span>${f(p.epa)}</td><td>${f(p.epa90,3)}</td><td class="${p.paa<0?'n':''}">${f(p.paa,3)}</td></tr>`).join('')+'</tbody></table>';
  document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team','pos'].includes(c)?1:-1};render()});
- $('#n').textContent=r.length+' jogadores';
+ $('#n').textContent=r.length+' jogadores';window.EPADist&&EPADist.update(r);
 }
 init();
-</script><script src="nav.js"></script><script src="filters.js"></script></body></html>
+</script><script src="nav.js"></script><script src="filters.js"></script><script src="dist.js"></script></body></html>

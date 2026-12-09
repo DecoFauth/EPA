@@ -169,3 +169,20 @@ td a.pn,.pn{color:inherit;text-decoration:none}td a.pn:hover{text-decoration:und
 .car th,.car td{position:static!important;box-shadow:none!important;background:transparent}
 .car thead th{border-bottom:1px solid var(--fg);color:var(--mu);font-weight:600}
 .car tbody tr:hover td,.car tr.sel td{background:var(--hi)}
+
+/* Distribuição (gráfico de pontos) */
+.card.dist{margin:6px 0 18px;padding:16px 20px 18px;max-width:none;width:100%;box-sizing:border-box}
+.dist summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.dist summary::-webkit-details-marker{display:none}.dist summary h2{margin:0}
+.dist summary::after{content:none}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 8px}
+.dtop select{height:40px;padding:0 34px 0 14px;border:1px solid var(--bd);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-weight:600}
+.dsvg{width:100%}.dsvg svg{display:block;width:100%}
+.dsvg .dd{fill:var(--fg);opacity:.82}.dsvg a:hover .dd{fill:var(--ac);opacity:1}
+.dsvg .dh{fill:var(--ac);stroke:var(--panel);stroke-width:2}
+.dsvg .dg{stroke:var(--bd);stroke-width:1}.dsvg .dm{stroke:var(--fg);stroke-width:1.4;stroke-dasharray:4 3;opacity:.7}
+.dsvg .dl{fill:var(--mu);font-size:11.5px;font-variant-numeric:tabular-nums}
+.dsum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.dsum div{border:1px solid var(--bd);border-radius:8px;padding:10px 14px;background:var(--hi)}
+.dsum span{display:block;color:var(--mu);font-size:13px}.dsum b{display:block;font-size:22px;font-variant-numeric:tabular-nums;margin-top:2px}
+@media (max-width:560px){.dsum{grid-template-columns:repeat(2,1fr)}}

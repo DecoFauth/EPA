@@ -47,9 +47,21 @@ function render(){const s=P.seasons[cur];$('#h').textContent=P.name;const l=P.se
  $('#out').innerHTML=`<div class="chips">${chips}</div>
  <div class="pgrid"><div class="card"><h2>Percentis · ${esc(s.s)} · ${esc(s.ll)}</h2><div class="mu" style="margin-bottom:10px">Comparado com ${s.pn} ${GN[GRP[s.pos]]||'jogadores'} da liga${(s.n||0)>=5?'':' (o jogador tem menos de 5 jogos de 90 min)'}.</div>${small}${pctRows(s)}</div>
  <div class="card"><h2>EPA/90 por temporada</h2>${chart(P)}<div class="mu" style="margin-top:6px">Barras claras: menos de 5 jogos de 90 minutos.</div></div></div>
+ <div id="pd"></div>
  ${pfHtml}
  <div class="card" style="margin-top:18px"><h2>Carreira nas ligas do site</h2><div class="twrap"><table class="car"><thead><tr><th>Temp.</th><th>Liga</th><th>Clube</th><th>Pos.</th><th>90s</th><th>Ataque</th><th>Defesa</th><th>EPA</th><th>EPA/90</th><th>PAA/90</th><th>Pct.</th></tr></thead><tbody>${tb}</tbody></table></div></div>`;
+ drawDist(s);
  document.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;render();const u=new URL(location);u.searchParams.set('t',cur);history.replaceState(null,'',u)})}
+const SF={'premier-league':y=>y==='2026/27'?'data.json':'data/'+y.replace('/','-')+'.json'};
+function fileOf(s){const slug=s.l;if(slug==='premier-league')return SF[slug](s.s);if(slug==='brasileirao')return`data/brasileirao-${s.s}.json`;const y=+s.s.slice(0,4);return`data/${slug}-${y}-${y+1}.json`}
+const poolCache={};
+async function drawDist(s){const el=document.getElementById('pd');if(!el)return;const f=fileOf(s);
+ try{if(!poolCache[f])poolCache[f]=(await(await fetch(f)).json()).players}catch(e){return}
+ if(document.getElementById('pd')!==el)return;
+ const g=GRP[s.pos],pool=poolCache[f].filter(p=>GRP[p.pos]===g&&p.n90>=5);
+ const names=[norm(P.name),norm(P.full)],isP=p=>GRP[p.pos]===g&&(names.includes(norm(p.name))||names.includes(norm(p.full)))&&(p.team===s.t||Math.abs(p.n90-(s.n||0))<.06);
+ const me=poolCache[f].filter(isP);const rows=pool.concat(me.filter(p=>!pool.includes(p)));
+ EPADist.place(el);EPADist.setNote(`Ponto verde: ${P.name}. Comparado com ${GN[g]} de ${s.ll} ${s.s} (5+ jogos de 90 min).`);EPADist.update(rows,{hl:p=>me.includes(p)})}
 async function open(id,t){await index();const p=await load(id);if(!p){$('#sub').textContent='Jogador não encontrado.';return}P=p;cur=Math.min(Number(t)||0,P.seasons.length-1);
  if(!t){const i=P.seasons.findIndex(s=>(s.n||0)>=5);cur=i<0?0:i}render()}
 $('#q').addEventListener('input',async e=>{await index();showRes(search(e.target.value))});
@@ -58,4 +70,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('.pl-search'))showRes
  if(id)return open(id,params.get('t'));
  if(q){$('#q').value=q;const rs=search(q);const ex=rs.filter(r=>norm(r[1])===norm(q)||norm(r[2])===norm(q));
   if(ex.length===1||(rs.length&&ex.length===0&&rs.length===1))return open((ex[0]||rs[0])[0]);showRes(rs)}})();
-</script><script src="nav.js"></script></body></html>
+</script><script src="nav.js"></script><script src="dist.js"></script></body></html>

@@ -26,10 +26,10 @@ async function load(){
 }
 function render(){
  const mn=+$('#min').value||0,{k,d}=sort,r=G.filter(p=>p.n90>=mn);
- r.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k])*d);
- $('#t').innerHTML=G.length?'<table><thead><tr>'+cols.map(([c,l])=>`<th data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+r.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td>${f(p.n90,1)}</td><td>${p.saves}</td><td>${p.gc}</td><td>${f(p.xgc)}</td><td class="${p.prev<0?'n':''}">${f(p.prev)}</td><td class="b ${p.adj<0?'n':''}">${f(p.adj)}</td></tr>`).join('')+'</tbody></table>':'<p class="mu" style="padding:12px">Sem dados de goleiros para esta temporada (na atual, rode a atualização automática).</p>';
+ const nv=x=>x==null?(d>0?1e9:-1e9):x;r.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k]):nv(a[k])-nv(b[k]))*d);
+ $('#t').innerHTML=G.length?'<table><thead><tr>'+cols.map(([c,l])=>`<th data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+r.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td>${f(p.n90,1)}</td><td>${p.saves??'–'}</td><td>${p.gc??'–'}</td><td>${f(p.xgc)}</td><td class="${p.prev!=null&&p.prev<0?'n':''}">${f(p.prev)}</td><td class="b ${p.adj!=null&&p.adj<0?'n':''}">${f(p.adj)}</td></tr>`).join('')+'</tbody></table>':'<p class="mu" style="padding:12px">Sem dados de goleiros para esta temporada (na atual, rode a atualização automática).</p>';
  document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team'].includes(c)?1:-1};render()});
  $('#n').textContent=r.length+' goleiros';
 }
-if(LG!=='premier-league')$('#nota2').textContent='Nesta liga o xG sofrido vem do FotMob: é o xG sofrido pelo time, distribuído pelos minutos do goleiro em campo. Só entram os goleiros que aparecem nos rankings do FotMob (em geral, os titulares). Na Pro League, as temporadas incluem os playoffs.';$('#season').addEventListener('change',load);$('#min').addEventListener('input',render);load();
+if(LG!=='premier-league')$('#nota2').textContent='Nesta liga o xG sofrido vem do FotMob: é o xG sofrido pelo time, distribuído pelos minutos do goleiro em campo. Goleiros que o FotMob não inclui no ranking de gols sofridos (em geral, quem dividiu minutos com outros) aparecem só com minutos e xG sofrido; gols sofridos e gols evitados ficam em branco. Na Pro League, as temporadas incluem os playoffs.';$('#season').addEventListener('change',load);$('#min').addEventListener('input',render);load();
 </script><script src="nav.js"></script></body></html>

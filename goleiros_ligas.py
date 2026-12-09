@@ -32,6 +32,7 @@ def season_label(path):
 
 def build(lid, sid):
     gc, sv, tx = get(lid, sid, 'goals_conceded'), get(lid, sid, 'saves'), get(lid, sid, 'expected_goals_conceded_team')
+    cs = get(lid, sid, 'clean_sheet') or []
     if not (gc and tx):
         return None
     teams = {t['TeamId']: (t['StatValue'], t['MatchesPlayed']) for t in tx}
@@ -49,7 +50,20 @@ def build(lid, sid):
         out.append({'name': r['ParticipantName'], 'team': r['TeamName'] if 'TeamName' in r else str(tid), 'n90': round(n90, 2),
                     'saves': int(saves.get(r['ParticiantId'], 0)), 'gc': g, 'xgc': round(xgc, 2), 'prev': round(prev, 2),
                     'adj': round(38 * prev / (n90 + GK_K), 2), 'fotmob_id': r['ParticiantId']})
-    return sorted(out, key=lambda x: -x['adj'])
+    # Goleiros que o ranking de gols sofridos omite (poucos minutos ou minutos divididos): entram só com minutos e xG sofrido
+    have = {o['fotmob_id'] for o in out}
+    tmin = {}
+    for r in cs:
+        tmin[r['TeamId']] = tmin.get(r['TeamId'], 0) + (r['MinutesPlayed'] or 0)
+    for r in cs:
+        tid, mins = r['TeamId'], r['MinutesPlayed']
+        if r['ParticiantId'] in have or tid not in teams or not mins:
+            continue
+        xga, mp = teams[tid]
+        out.append({'name': r['ParticipantName'], 'team': r.get('TeamName', str(tid)), 'n90': round(mins / 90, 2), 'saves': None,
+                    'gc': None, 'xgc': round(xga * mins / max(mp * 90, tmin[tid]), 2) if mp else None, 'prev': None, 'adj': None,
+                    'fotmob_id': r['ParticiantId']})
+    return sorted(out, key=lambda x: (x['adj'] is None, -(x['adj'] or 0)))
 
 
 for lig in (sys.argv[1:] or LIGAS):

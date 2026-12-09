@@ -18,7 +18,7 @@ th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}th{background:var(--hi);cu
 <div id="nav"></div>
 <div class="mu" id="status">Carregando dados…</div>
 <div class="ctl">
-<select id="season"><option value="2026-2027">2026/27 · Em andamento</option></select>
+<select id="season"><option value="2026-2027">2026/27 · Em andamento</option><option value="2025-2026">2025/26</option><option value="2024-2025">2024/25</option><option value="2023-2024">2023/24</option></select>
 <input id="q" type="search" placeholder="Buscar jogador">
 <select id="pos"><option value="">Todas as posições</option><option value="G:GK">Goleiros</option><option value="G:D">Defensores</option><option value="G:M">Meio-campistas</option><option value="G:A">Atacantes</option><optgroup label="Posição exata"><option>GK</option><option>CB</option><option>RB</option><option>LB</option><option>RWB</option><option>LWB</option><option>DM</option><option>CM</option><option>AM</option><option>RM</option><option>LM</option><option>RW</option><option>LW</option><option>ST</option></optgroup></select>
 <select id="team"><option value="">Todos os times</option></select>
@@ -26,7 +26,7 @@ th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}th{background:var(--hi);cu
 <span class="mu" id="count"></span>
 </div><div id="table"></div>
 <p class="mu" id="repl"></p>
-<p class="mu">EPA de jogadores de linha calculado com a fórmula original, a partir de dados do FotMob. Goleiros não têm desarmes nem interceptações nos rankings e aparecem só com a parte ofensiva; veja a página de goleiros da Premier League para uma métrica própria. Só a temporada 2026/27 está disponível por enquanto.</p>
+<p class="mu">EPA de jogadores de linha calculado com a fórmula original, a partir de dados do FotMob. Goleiros não têm desarmes nem interceptações nos rankings e aparecem só com a parte ofensiva; veja a página de goleiros da Premier League para uma métrica própria. Temporadas disponíveis: 2026/27 (em andamento), 2025/26, 2024/25 e 2023/24.</p>
 </main>
 <script>
 const $=s=>document.querySelector(s),fmt=(v,n=2)=>v==null?'–':Number(v).toFixed(n),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

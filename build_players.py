@@ -82,7 +82,7 @@ for slug, label, files in LEAGUES:
                 l=slug, ll=label, s=slabel, y=y, t=TEAMFIX.get(p['team'], p['team']) if slug == 'premier-league' else p['team'], pos=p['pos'], g=g,
                 n90=p['n90'], oe=p['oepa'], de=p['depa'], e=p['epa'], e90=p['epa90'], paa=p['paa'],
                 pc=pc, pn=len(pools[g]['e90']) if g else 0,
-                name=p['name'], full=p.get('full') or p['name'], fid=p.get('fotmob_id')))
+                name=p['name'], full=p.get('full') or p['name'], fid=p.get('fotmob_id'), rt=p['team']))
 
 # ---- Premier League via FPL não traz fotmob_id: casa com o FotMob por time + minutos (+ sobrenome)
 RAWD = os.path.join(ROOT, 'data', 'fotmob', 'estilo')
@@ -104,6 +104,7 @@ for _e in entries:
     cand.sort(reverse=True)
     if cand and (cand[0][0] > 0 or len(cand) == 1):
         _e['fid'] = cand[0][2]
+        _e['semid'] = True  # linha do FPL, sem fotmob_id na origem
 
 # ---- identidade: fotmob_id; sem id, casa pelo nome completo (>=2 palavras) com um id único
 by_nn = collections.defaultdict(set)
@@ -175,6 +176,7 @@ players = collections.defaultdict(list)
 for e in entries:
     players[e['pid']].append(e)
 
+NASC = json.load(open(os.path.join(ROOT, 'data', 'fotmob', 'nascimento.json'))) if os.path.exists(os.path.join(ROOT, 'data', 'fotmob', 'nascimento.json')) else {}
 os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT):
     os.remove(os.path.join(OUT, f))
@@ -192,7 +194,10 @@ for pid, es in players.items():
         if 'pf' in e:
             s['pf'] = e['pf']
         seasons.append(s)
-    shards[zlib.crc32(pid.encode()) % NSHARD][pid] = {'name': last['name'], 'full': full, 'seasons': seasons}
+    rec = {'name': last['name'], 'full': full, 'seasons': seasons}
+    if pid.startswith('f') and NASC.get(pid[1:]):
+        rec['nasc'] = NASC[pid[1:]]
+    shards[zlib.crc32(pid.encode()) % NSHARD][pid] = rec
     if max((e['n90'] or 0) for e in es) >= 2:
         best = max((e for e in es if e['e90'] is not None), key=lambda e: e['n90'] or 0, default=last)
         index.append([pid, last['name'], full if full != last['name'] else '', last['pos'], last['t'], last['ll'], last['s'],
@@ -204,3 +209,12 @@ index.sort(key=lambda r: (-(r[7] or -9)))
 json.dump({'n': NSHARD, 'players': index}, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('jogadores', len(players), 'no índice', len(index), 'entradas', len(entries),
       'com perfis', sum(1 for e in entries if 'pf' in e))
+
+# datas de nascimento para as tabelas: por fotmob_id e, na Premier League (FPL), por nome+time
+usados = {int(e['fid']) for e in entries if e['fid']}
+idades = {'d': {str(i): NASC[str(i)] for i in sorted(usados) if NASC.get(str(i))}, 'n': {}}
+for e in entries:
+    if e.get('semid') and e['fid'] and NASC.get(str(e['fid'])):
+        idades['n'][norm(e['full']) + '|' + e['rt']] = NASC[str(e['fid'])]
+json.dump(idades, open(os.path.join(DATA, 'idades.json'), 'w'), separators=(',', ':'))
+print('idades', len(idades['d']), 'por nome', len(idades['n']))

@@ -22,7 +22,7 @@
 <script>
 const $=s=>document.querySelector(s),f=(v,n=2)=>v==null?'–':v.toFixed(n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const cols=[['name','Jogador'],['team','Time'],['pos','Pos'],['n90','90s'],['oepa','Ataque'],['depa','Defesa'],['epa','EPA'],['epa90','EPA/90'],['paa','PAA/90']];
+const cols=[['name','Jogador'],['team','Time'],['pos','Pos'],['age','Idade'],['n90','90s'],['oepa','Ataque'],['depa','Defesa'],['epa','EPA'],['epa90','EPA/90'],['paa','PAA/90']];
 let D,sort={k:'epa',d:-1};
 async function load(){
  try{D=await(await fetch($('#season').value+'?v='+Date.now())).json()}catch(e){$('#t').innerHTML='<p class="mu" style="padding:12px">Não foi possível carregar os dados.</p>';return}{const R=D.replacement,e=document.getElementById('repl');if(e)e.textContent=R?`PAA/90 = EPA/90 menos o nível de reposição da posição: EPA/90 médio dos jogadores de rodízio (1+ jogo de 90 e menos de 25% dos jogos). Nesta liga: defensores ${R.D.toFixed(3)}, meio-campistas ${R.M.toFixed(3)}, atacantes ${R.A.toFixed(3)}. Positivo = rende mais que um reserva da mesma posição. Goleiros ficam de fora.`:''}
@@ -32,14 +32,14 @@ async function load(){
 }
 function init(){['q','pos','team','min'].forEach(i=>$('#'+i).addEventListener('input',render));$('#season').addEventListener('change',load);load()}
 function render(){
- const q=$('#q').value.toLowerCase(),pos=$('#pos').value,tm=$('#team').value,mn=+$('#min').value||0,{k,d}=sort;
+ window.EPAAge&&EPAAge.apply(D,$('#season'));const q=$('#q').value.toLowerCase(),pos=$('#pos').value,tm=$('#team').value,mn=+$('#min').value||0,{k,d}=sort;
  const r=D.players.filter(p=>(!q||(p.full+' '+p.name).toLowerCase().includes(q))&&(!pos||p.pos===pos)&&(!tm||p.team===tm)&&p.n90>=mn&&(!window.XF||XF(p)));
  r.sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*d});
  const mx=Math.max(...D.players.map(p=>p.epa),.001);
  $('#t').innerHTML='<table><thead><tr><th>#</th>'+cols.map(([c,l])=>`<th data-k="${c}">${l}${k===c?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
- r.map((p,i)=>`<tr><td>${i+1}</td><td><a class="pn" href="jogador.html?${p.fotmob_id?'id=f'+p.fotmob_id:'q='+encodeURIComponent(p.full||p.name)}">${esc(p.name)}</a></td><td>${esc(p.team)}</td><td>${p.pos}</td><td>${f(p.n90,1)}</td><td>${f(p.oepa)}</td><td>${f(p.depa)}</td><td class="b"><span class="bar" style="width:${Math.max(0,p.epa/mx*60)}px"></span>${f(p.epa)}</td><td>${f(p.epa90,3)}</td><td class="${p.paa<0?'n':''}">${f(p.paa,3)}</td></tr>`).join('')+'</tbody></table>';
+ r.map((p,i)=>`<tr><td>${i+1}</td><td><a class="pn" href="jogador.html?${p.fotmob_id?'id=f'+p.fotmob_id:'q='+encodeURIComponent(p.full||p.name)}">${esc(p.name)}</a></td><td>${esc(p.team)}</td><td>${p.pos}</td><td>${p.age==null?'–':p.age}</td><td>${f(p.n90,1)}</td><td>${f(p.oepa)}</td><td>${f(p.depa)}</td><td class="b"><span class="bar" style="width:${Math.max(0,p.epa/mx*60)}px"></span>${f(p.epa)}</td><td>${f(p.epa90,3)}</td><td class="${p.paa<0?'n':''}">${f(p.paa,3)}</td></tr>`).join('')+'</tbody></table>';
  document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const c=h.dataset.k;sort=sort.k===c?{k:c,d:-sort.d}:{k:c,d:['name','team','pos'].includes(c)?1:-1};render()});
  $('#n').textContent=r.length+' jogadores';window.EPADist&&EPADist.update(r);
 }
 init();
-</script><script src="nav.js"></script><script src="filters.js"></script><script src="dist.js"></script></body></html>
+</script><script src="nav.js"></script><script src="filters.js"></script><script src="age.js"></script><script src="dist.js"></script></body></html>

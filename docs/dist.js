@@ -7,7 +7,8 @@
     ['epa','EPA total',2,function(p){return p.epa}],
     ['oe90','Ataque/90',3,function(p){return p.n90?p.oepa/p.n90:null}],
     ['de90','Defesa/90',3,function(p){return p.n90?p.depa/p.n90:null}],
-    ['n90','Jogos de 90 min',1,function(p){return p.n90}]
+    ['n90','Jogos de 90 min',1,function(p){return p.n90}],
+    ['age','Idade',1,function(p){return p.age}]
   ];
   var st={key:'epa90',rows:[],hl:null,el:null,sel:null,svg:null,sum:null};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};

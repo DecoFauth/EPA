@@ -18,6 +18,9 @@ const LIGA={'premier-league':'index.html','brasileirao':'brasileirao.html','bund
 const GN={G:'goleiros',D:'defensores',M:'meio-campistas',A:'atacantes'},GRP={GK:'G',CB:'D',RB:'D',LB:'D',RWB:'D',LWB:'D',DF:'D',DM:'M',CM:'M',AM:'M',RM:'M',LM:'M',MF:'M',RW:'A',LW:'A',ST:'A',FW:'A'};
 const MET=[['e90','EPA/90',3],['paa','PAA/90',3],['oe90','Ataque/90',3],['de90','Defesa/90',3],['e','EPA total',2],['n','Jogos de 90 min',1]];
 let IDX=null,cache={},P=null,cur=0;
+const CURS=['2026/27','2026'];
+function ageAt(dob,ref){if(!dob)return null;let a=ref.getFullYear()-+dob.slice(0,4);const m=+dob.slice(5,7),d=+dob.slice(8,10);if(ref.getMonth()+1<m||(ref.getMonth()+1===m&&ref.getDate()<d))a--;return a}
+function seasonAge(s){if(!P.nasc)return null;if(CURS.includes(s.s))return ageAt(P.nasc,new Date());const y=+s.s.slice(0,4);return ageAt(P.nasc,s.s.includes('/')?new Date(y+1,5,30):new Date(y,11,31))}
 const params=new URLSearchParams(location.search);
 async function index(){if(!IDX)IDX=(await(await fetch('data/jogadores/index.json')).json());return IDX}
 function crc32(s){let c,t=[];for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}let r=0xFFFFFFFF;for(const b of new TextEncoder().encode(s))r=t[(r^b)&255]^(r>>>8);return(r^0xFFFFFFFF)>>>0}
@@ -38,18 +41,18 @@ function chart(P){const ss=[...P.seasons].reverse().filter(s=>s.e90!=null);if(!s
   return`<g><title>${esc(s.s)} · ${esc(s.t)} · ${fmt(s.e90,3)} EPA/90 em ${fmt(s.n,1)} jogos de 90 min</title><rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${neg?'var(--neg)':'var(--bar)'}" opacity="${low?.35:1}"/><text x="${x+bw/2}" y="${y-5}" text-anchor="middle" class="cv">${fmt(s.e90,2)}</text><text x="${x+bw/2}" y="${H-8}" text-anchor="middle" class="cl">${esc(s.s.length>5?s.s.slice(2):s.s)}</text></g>`}).join('');
  return`<svg viewBox="0 0 ${W} ${H}" class="pchart" role="img" aria-label="EPA por 90 minutos em cada temporada"><line x1="0" x2="${W}" y1="${H-pad}" y2="${H-pad}" class="ax"/>${bars}</svg>`}
 function render(){const s=P.seasons[cur];$('#h').textContent=P.name;const l=P.seasons[0];
- $('#sub').innerHTML=`${P.full!==P.name?esc(P.full)+' · ':''}${esc(l.pos)} · ${esc(l.t)} · ${esc(l.ll)} ${esc(l.s)}`;document.title=P.name+' · EPA';
+ $('#sub').innerHTML=`${P.full!==P.name?esc(P.full)+' · ':''}${P.nasc?ageAt(P.nasc,new Date())+' anos · ':''}${esc(l.pos)} · ${esc(l.t)} · ${esc(l.ll)} ${esc(l.s)}`;document.title=P.name+' · EPA';
  const chips=P.seasons.map((x,i)=>`<button type="button" class="chip${i===cur?' on':''}" data-i="${i}">${esc(x.s)} · ${esc(x.ll)}</button>`).join('');
  const small=(s.n||0)<5?`<p class="mu warn">Só ${fmt(s.n,1)} jogos de 90 minutos nesta temporada: os percentis são pouco confiáveis.</p>`:'';
  const pf=s.pf;
  const pfHtml=pf?`<div class="card"><h2>Estilo de jogo</h2>${pf.a?`<p><span class="tag">${esc(pf.a)}</span>${pf.par?' <span class="mu">temporada parcial</span>':''}</p>`:''}${(pf.p||[]).map(([n,p,v])=>`<div class="prow"><span>${esc(n)}</span><div class="pbar"><i style="width:${Math.max(2,p)}%;background:${pctColor(p)}"></i><u style="left:50%"></u></div><b>${p}</b><span class="mu v">${v==null?'':v}</span></div>`).join('')}${pf.s&&pf.s.length?`<h2 style="margin-top:18px">Jogadores parecidos</h2><div class="sim">${pf.s.map(x=>`<a href="jogador.html?${x[5]?'id='+x[5]:'q='+encodeURIComponent(x[0])}"><b>${esc(x[0])}</b><span class="mu">${esc(x[3])} · ${esc(x[1])} ${esc(x[2])}</span><em>${x[4]}%</em></a>`).join('')}</div>`:''}</div>`:'';
- const tb=P.seasons.map((x,i)=>`<tr class="${i===cur?'sel':''}" data-i="${i}"><td>${esc(x.s)}</td><td>${esc(x.ll)}</td><td>${esc(x.t)}</td><td>${esc(x.pos)}</td><td>${fmt(x.n,1)}</td><td>${fmt(x.oe)}</td><td>${fmt(x.de)}</td><td class="b">${fmt(x.e)}</td><td>${fmt(x.e90,3)}</td><td class="${x.paa<0?'neg':''}">${fmt(x.paa,3)}</td><td>${x.pc&&x.pc.e90!=null?x.pc.e90:'–'}</td></tr>`).join('');
+ const tb=P.seasons.map((x,i)=>`<tr class="${i===cur?'sel':''}" data-i="${i}"><td>${esc(x.s)}</td><td>${esc(x.ll)}</td><td>${esc(x.t)}</td><td>${esc(x.pos)}</td><td>${seasonAge(x)??'–'}</td><td>${fmt(x.n,1)}</td><td>${fmt(x.oe)}</td><td>${fmt(x.de)}</td><td class="b">${fmt(x.e)}</td><td>${fmt(x.e90,3)}</td><td class="${x.paa<0?'neg':''}">${fmt(x.paa,3)}</td><td>${x.pc&&x.pc.e90!=null?x.pc.e90:'–'}</td></tr>`).join('');
  $('#out').innerHTML=`<div class="chips">${chips}</div>
  <div class="pgrid"><div class="card"><h2>Percentis · ${esc(s.s)} · ${esc(s.ll)}</h2><div class="mu" style="margin-bottom:10px">Comparado com ${s.pn} ${GN[GRP[s.pos]]||'jogadores'} da liga${(s.n||0)>=5?'':' (o jogador tem menos de 5 jogos de 90 min)'}.</div>${small}${pctRows(s)}</div>
  <div class="card"><h2>EPA/90 por temporada</h2>${chart(P)}<div class="mu" style="margin-top:6px">Barras claras: menos de 5 jogos de 90 minutos.</div></div></div>
  <div id="pd"></div>
  ${pfHtml}
- <div class="card" style="margin-top:18px"><h2>Carreira nas ligas do site</h2><div class="twrap"><table class="car"><thead><tr><th>Temp.</th><th>Liga</th><th>Clube</th><th>Pos.</th><th>90s</th><th>Ataque</th><th>Defesa</th><th>EPA</th><th>EPA/90</th><th>PAA/90</th><th>Pct.</th></tr></thead><tbody>${tb}</tbody></table></div></div>`;
+ <div class="card" style="margin-top:18px"><h2>Carreira nas ligas do site</h2><div class="twrap"><table class="car"><thead><tr><th>Temp.</th><th>Liga</th><th>Clube</th><th>Pos.</th><th>Idade</th><th>90s</th><th>Ataque</th><th>Defesa</th><th>EPA</th><th>EPA/90</th><th>PAA/90</th><th>Pct.</th></tr></thead><tbody>${tb}</tbody></table></div></div>`;
  drawDist(s);
  document.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;render();const u=new URL(location);u.searchParams.set('t',cur);history.replaceState(null,'',u)})}
 const SF={'premier-league':y=>y==='2026/27'?'data.json':'data/'+y.replace('/','-')+'.json'};

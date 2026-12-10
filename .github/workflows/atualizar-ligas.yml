@@ -1,0 +1,60 @@
+name: Atualizar ligas (EPA, projeções, goleiros e perfis)
+
+# Atualiza todas as ligas do FotMob sem navegador. Roda todo dia e também sob demanda.
+# Premier League: update.yml (API do FPL). Brasileirão: EPA e projeção seguem pelo workflow
+# manual (brasileirao.yml), porque a defesa completa depende de um snapshot do navegador;
+# aqui o Brasileirão entra só em goleiros e estilo de jogo.
+on:
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-ligas
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+
+      - name: EPA e projeção (Bundesliga, La Liga, Serie A, Ligue 1, Pro League)
+        id: epa
+        continue-on-error: true
+        run: python atualizar_ligas.py
+
+      - name: Goleiros (gols evitados) da temporada atual
+        continue-on-error: true
+        run: python goleiros_ligas.py --atual
+
+      - name: Estatísticas de estilo de jogo da temporada atual
+        continue-on-error: true
+        run: python estilo_coleta.py --atual
+
+      - name: Perfis de jogadores
+        run: python build_players.py
+
+      - name: Publicar
+        run: |
+          git config user.name "epa-bot"
+          git config user.email "epa-bot@users.noreply.github.com"
+          git add docs/data docs/projecao-*.json teamxg_*.json data/fotmob/estilo
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza ligas (EPA, projeções, goleiros e perfis)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
+
+      - name: Falha na coleta de EPA
+        if: steps.epa.outcome == 'failure'
+        run: |
+          echo "::error::atualizar_ligas.py falhou em pelo menos uma liga (veja o log)"
+          exit 1

@@ -112,14 +112,17 @@ def build(lid, sid, lig=None, season_param=None):
     return sorted(out, key=lambda x: (x['adj'] is None, -(x['adj'] or 0)))
 
 
-for lig in (sys.argv[1:] or LIGAS):
-    res = {'updated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='minutes')}
-    for p in sorted(glob.glob(os.path.join(D, f'{lig}-[0-9]*.json')), reverse=True):
+ATUAL = '--atual' in sys.argv  # só a temporada mais recente (rotina diária); preserva as anteriores
+for lig in ([a for a in sys.argv[1:] if not a.startswith('--')] or LIGAS):
+    dest = os.path.join(D, f'goleiros-{lig}.json')
+    res = json.load(open(dest)) if ATUAL and os.path.exists(dest) else {}
+    res['updated'] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='minutes')
+    arqs = sorted(glob.glob(os.path.join(D, f'{lig}-[0-9]*.json')), reverse=True)
+    for p in (arqs[:1] if ATUAL else arqs):
         meta = json.load(open(p))
-        sp = lab_ = season_label(p)
+        sp = season_label(p)
         lst = build(meta['source_league_id'], meta['source_season_id'], lig, sp.replace('-', '%2F'))
-        lab = sp
-        print(lig, lab, None if lst is None else len(lst))
+        print(lig, sp, None if lst is None else len(lst))
         if lst:
-            res[lab] = lst
-    json.dump(res, open(os.path.join(D, f'goleiros-{lig}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            res[sp] = lst
+    json.dump(res, open(dest, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

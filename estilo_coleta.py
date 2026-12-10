@@ -83,10 +83,11 @@ def coletar(slug, lid, fslug, season):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    alvo = sys.argv[1:] or list(LIGAS)
+    atual = '--atual' in sys.argv  # só a temporada mais recente
+    alvo = [a for a in sys.argv[1:] if not a.startswith('--')] or list(LIGAS)
     for slug in alvo:
         lid, fslug, temps = LIGAS[slug]
-        for s in temps:
+        for s in (temps[:1] if atual else temps):
             d = coletar(slug, lid, fslug, s)
             if not d:
                 print(slug, s, 'falhou'); continue

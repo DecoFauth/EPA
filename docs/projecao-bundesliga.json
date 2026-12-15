@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T23:56+00:00",
+  "updated": "2026-12-15T05:25+00:00",
   "competition": "Bundesliga",
   "season": "2026/2027",
   "games": 13,
@@ -10,32 +10,32 @@
       "j": 13,
       "pts": 26,
       "gd": 19,
-      "exp": 68.2,
+      "exp": 68.1,
       "lo": 61,
       "hi": 75,
-      "title": 0.5076,
-      "top4": 0.9652,
-      "europa": 0.0312,
+      "title": 0.503,
+      "top4": 0.9634,
+      "europa": 0.033,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 1.396,
-      "dfn": 0.79
+      "att": 1.397,
+      "dfn": 0.795
     },
     {
       "team": "Bayer Leverkusen",
       "j": 13,
       "pts": 28,
       "gd": 13,
-      "exp": 66.1,
+      "exp": 66.0,
       "lo": 59,
       "hi": 73,
-      "title": 0.306,
-      "top4": 0.925,
-      "europa": 0.0622,
+      "title": 0.3064,
+      "top4": 0.922,
+      "europa": 0.065,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 1.253,
-      "dfn": 0.86
+      "att": 1.254,
+      "dfn": 0.865
     },
     {
       "team": "Freiburg",
@@ -45,13 +45,13 @@
       "exp": 61.6,
       "lo": 54,
       "hi": 69,
-      "title": 0.0936,
-      "top4": 0.7458,
-      "europa": 0.1944,
+      "title": 0.0954,
+      "top4": 0.7468,
+      "europa": 0.192,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 0.985,
-      "dfn": 0.744
+      "att": 0.983,
+      "dfn": 0.743
     },
     {
       "team": "RB Leipzig",
@@ -61,13 +61,13 @@
       "exp": 58.7,
       "lo": 51,
       "hi": 66,
-      "title": 0.0506,
-      "top4": 0.5752,
-      "europa": 0.2802,
+      "title": 0.0516,
+      "top4": 0.5764,
+      "europa": 0.2784,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 1.32,
-      "dfn": 0.979
+      "att": 1.318,
+      "dfn": 0.978
     },
     {
       "team": "Borussia Dortmund",
@@ -77,61 +77,61 @@
       "exp": 58.5,
       "lo": 51,
       "hi": 66,
-      "title": 0.039,
-      "top4": 0.515,
-      "europa": 0.3318,
+      "title": 0.0404,
+      "top4": 0.5144,
+      "europa": 0.3324,
       "playoff": 0.0002,
       "rel": 0.0,
-      "att": 0.884,
-      "dfn": 0.866
+      "att": 0.883,
+      "dfn": 0.865
     },
     {
       "team": "Hoffenheim",
       "j": 13,
       "pts": 16,
       "gd": -4,
-      "exp": 49.4,
+      "exp": 49.5,
       "lo": 42,
       "hi": 57,
       "title": 0.0006,
-      "top4": 0.0704,
-      "europa": 0.2068,
-      "playoff": 0.004,
-      "rel": 0.0012,
-      "att": 1.079,
-      "dfn": 0.899
+      "top4": 0.0726,
+      "europa": 0.208,
+      "playoff": 0.0044,
+      "rel": 0.001,
+      "att": 1.084,
+      "dfn": 0.901
     },
     {
       "team": "Eintracht Frankfurt",
       "j": 13,
       "pts": 20,
       "gd": -3,
-      "exp": 48.9,
+      "exp": 48.8,
       "lo": 42,
       "hi": 56,
       "title": 0.0006,
-      "top4": 0.0508,
-      "europa": 0.181,
-      "playoff": 0.0076,
+      "top4": 0.0506,
+      "europa": 0.1794,
+      "playoff": 0.0074,
       "rel": 0.0008,
-      "att": 1.0,
-      "dfn": 1.021
+      "att": 0.999,
+      "dfn": 1.02
     },
     {
       "team": "Augsburg",
       "j": 13,
       "pts": 18,
       "gd": 6,
-      "exp": 47.9,
+      "exp": 47.8,
       "lo": 41,
       "hi": 55,
       "title": 0.0004,
-      "top4": 0.0426,
+      "top4": 0.042,
       "europa": 0.1628,
-      "playoff": 0.0098,
-      "rel": 0.0028,
-      "att": 1.113,
-      "dfn": 1.125
+      "playoff": 0.0102,
+      "rel": 0.0026,
+      "att": 1.111,
+      "dfn": 1.124
     },
     {
       "team": "Werder Bremen",
@@ -142,12 +142,12 @@
       "lo": 39,
       "hi": 54,
       "title": 0.0,
-      "top4": 0.0226,
-      "europa": 0.1186,
-      "playoff": 0.0144,
-      "rel": 0.0032,
-      "att": 0.89,
-      "dfn": 0.966
+      "top4": 0.0222,
+      "europa": 0.1216,
+      "playoff": 0.0134,
+      "rel": 0.0034,
+      "att": 0.895,
+      "dfn": 0.968
     },
     {
       "team": "1. FC Köln",
@@ -158,12 +158,12 @@
       "lo": 39,
       "hi": 54,
       "title": 0.0008,
-      "top4": 0.0296,
-      "europa": 0.1286,
-      "playoff": 0.0114,
+      "top4": 0.0312,
+      "europa": 0.127,
+      "playoff": 0.011,
       "rel": 0.0028,
-      "att": 1.018,
-      "dfn": 0.93
+      "att": 1.02,
+      "dfn": 0.929
     },
     {
       "team": "Elversberg",
@@ -174,12 +174,12 @@
       "lo": 39,
       "hi": 54,
       "title": 0.0004,
-      "top4": 0.0212,
-      "europa": 0.1088,
-      "playoff": 0.0124,
-      "rel": 0.004,
-      "att": 0.969,
-      "dfn": 1.088
+      "top4": 0.0216,
+      "europa": 0.1084,
+      "playoff": 0.0128,
+      "rel": 0.0042,
+      "att": 0.968,
+      "dfn": 1.087
     },
     {
       "team": "VfB Stuttgart",
@@ -190,12 +190,12 @@
       "lo": 38,
       "hi": 53,
       "title": 0.0,
-      "top4": 0.0174,
-      "europa": 0.0918,
-      "playoff": 0.0198,
-      "rel": 0.0072,
-      "att": 1.097,
-      "dfn": 1.149
+      "top4": 0.0178,
+      "europa": 0.0908,
+      "playoff": 0.02,
+      "rel": 0.0074,
+      "att": 1.096,
+      "dfn": 1.148
     },
     {
       "team": "Mainz 05",
@@ -207,11 +207,11 @@
       "hi": 52,
       "title": 0.0004,
       "top4": 0.0152,
-      "europa": 0.0776,
-      "playoff": 0.0294,
-      "rel": 0.0066,
-      "att": 0.988,
-      "dfn": 0.979
+      "europa": 0.0762,
+      "playoff": 0.0298,
+      "rel": 0.0064,
+      "att": 0.986,
+      "dfn": 0.978
     },
     {
       "team": "Hamburger SV",
@@ -219,31 +219,31 @@
       "pts": 16,
       "gd": -15,
       "exp": 40.9,
-      "lo": 33,
+      "lo": 34,
       "hi": 48,
       "title": 0.0,
-      "top4": 0.0036,
+      "top4": 0.0034,
       "europa": 0.0182,
-      "playoff": 0.0898,
-      "rel": 0.0384,
-      "att": 0.796,
-      "dfn": 0.975
+      "playoff": 0.09,
+      "rel": 0.0392,
+      "att": 0.795,
+      "dfn": 0.974
     },
     {
       "team": "Paderborn",
       "j": 13,
       "pts": 13,
       "gd": -4,
-      "exp": 37.4,
+      "exp": 37.5,
       "lo": 30,
       "hi": 45,
       "title": 0.0,
       "top4": 0.0002,
-      "europa": 0.0054,
+      "europa": 0.006,
       "playoff": 0.1696,
-      "rel": 0.0976,
-      "att": 0.857,
-      "dfn": 1.064
+      "rel": 0.0974,
+      "att": 0.856,
+      "dfn": 1.063
     },
     {
       "team": "Schalke 04",
@@ -256,10 +256,10 @@
       "title": 0.0,
       "top4": 0.0002,
       "europa": 0.0002,
-      "playoff": 0.2942,
-      "rel": 0.4384,
-      "att": 0.784,
-      "dfn": 1.177
+      "playoff": 0.294,
+      "rel": 0.4376,
+      "att": 0.783,
+      "dfn": 1.175
     },
     {
       "team": "Borussia Mönchengladbach",
@@ -271,11 +271,11 @@
       "hi": 38,
       "title": 0.0,
       "top4": 0.0,
-      "europa": 0.0004,
-      "playoff": 0.2586,
-      "rel": 0.507,
-      "att": 0.905,
-      "dfn": 1.177
+      "europa": 0.0006,
+      "playoff": 0.259,
+      "rel": 0.5064,
+      "att": 0.904,
+      "dfn": 1.175
     },
     {
       "team": "Union Berlin",
@@ -288,10 +288,10 @@
       "title": 0.0,
       "top4": 0.0,
       "europa": 0.0,
-      "playoff": 0.0788,
-      "rel": 0.89,
-      "att": 0.668,
-      "dfn": 1.213
+      "playoff": 0.0782,
+      "rel": 0.8908,
+      "att": 0.667,
+      "dfn": 1.212
     }
   ]
 }

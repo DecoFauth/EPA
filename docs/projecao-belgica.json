@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T18:00+00:00",
+  "updated": "2026-12-22T15:59+00:00",
   "competition": "Pro League",
   "season": "2026/2027",
   "games": 15,
@@ -13,13 +13,13 @@
       "exp": 74.7,
       "lo": 68,
       "hi": 82,
-      "title": 0.6164,
-      "top4": 0.9048,
-      "europa": 0.089,
+      "title": 0.6174,
+      "top4": 0.9054,
+      "europa": 0.0888,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 1.172,
-      "dfn": 0.692
+      "att": 1.169,
+      "dfn": 0.691
     },
     {
       "team": "Club Brugge",
@@ -29,13 +29,13 @@
       "exp": 71.6,
       "lo": 64,
       "hi": 79,
-      "title": 0.3106,
-      "top4": 0.7554,
-      "europa": 0.2264,
+      "title": 0.3094,
+      "top4": 0.7538,
+      "europa": 0.228,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 1.366,
-      "dfn": 0.83
+      "att": 1.362,
+      "dfn": 0.828
     },
     {
       "team": "Anderlecht",
@@ -45,13 +45,13 @@
       "exp": 65.8,
       "lo": 59,
       "hi": 73,
-      "title": 0.0598,
-      "top4": 0.2474,
-      "europa": 0.624,
+      "title": 0.0596,
+      "top4": 0.248,
+      "europa": 0.6238,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 1.065,
-      "dfn": 0.717
+      "att": 1.062,
+      "dfn": 0.716
     },
     {
       "team": "Gent",
@@ -63,11 +63,11 @@
       "hi": 67,
       "title": 0.0076,
       "top4": 0.05,
-      "europa": 0.4638,
+      "europa": 0.4626,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 0.949,
-      "dfn": 0.752
+      "att": 0.947,
+      "dfn": 0.75
     },
     {
       "team": "Sporting Charleroi",
@@ -77,29 +77,29 @@
       "exp": 58.3,
       "lo": 51,
       "hi": 65,
-      "title": 0.0044,
-      "top4": 0.0338,
-      "europa": 0.3588,
+      "title": 0.0048,
+      "top4": 0.034,
+      "europa": 0.356,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 1.084,
-      "dfn": 0.877
+      "att": 1.081,
+      "dfn": 0.875
     },
     {
       "team": "Genk",
       "j": 15,
       "pts": 22,
       "gd": 5,
-      "exp": 54.8,
-      "lo": 48,
+      "exp": 54.7,
+      "lo": 47,
       "hi": 62,
       "title": 0.001,
-      "top4": 0.0082,
-      "europa": 0.1814,
+      "top4": 0.0084,
+      "europa": 0.1812,
       "playoff": 0.0,
       "rel": 0.0,
-      "att": 1.106,
-      "dfn": 0.82
+      "att": 1.103,
+      "dfn": 0.819
     },
     {
       "team": "Standard Liège",
@@ -108,46 +108,62 @@
       "gd": 1,
       "exp": 48.2,
       "lo": 41,
-      "hi": 55,
+      "hi": 56,
       "title": 0.0,
       "top4": 0.0,
       "europa": 0.0258,
       "playoff": 0.0,
       "rel": 0.0016,
-      "att": 1.162,
-      "dfn": 1.065
+      "att": 1.159,
+      "dfn": 1.062
     },
     {
       "team": "St.Truiden",
       "j": 15,
       "pts": 17,
       "gd": 4,
-      "exp": 47.2,
+      "exp": 47.4,
       "lo": 40,
       "hi": 55,
       "title": 0.0002,
       "top4": 0.0004,
-      "europa": 0.0206,
+      "europa": 0.0218,
       "playoff": 0.0,
-      "rel": 0.002,
-      "att": 1.234,
-      "dfn": 0.99
+      "rel": 0.0018,
+      "att": 1.247,
+      "dfn": 0.994
     },
     {
       "team": "Zulte Waregem",
       "j": 15,
       "pts": 19,
       "gd": -4,
-      "exp": 46.2,
+      "exp": 46.4,
       "lo": 39,
-      "hi": 53,
+      "hi": 54,
       "title": 0.0,
       "top4": 0.0,
-      "europa": 0.008,
+      "europa": 0.0096,
       "playoff": 0.0,
-      "rel": 0.0046,
-      "att": 1.006,
-      "dfn": 0.996
+      "rel": 0.0048,
+      "att": 1.012,
+      "dfn": 0.994
+    },
+    {
+      "team": "SK Beveren",
+      "j": 15,
+      "pts": 18,
+      "gd": -6,
+      "exp": 40.5,
+      "lo": 34,
+      "hi": 47,
+      "title": 0.0,
+      "top4": 0.0,
+      "europa": 0.0014,
+      "playoff": 0.0,
+      "rel": 0.037,
+      "att": 0.853,
+      "dfn": 1.022
     },
     {
       "team": "OH Leuven",
@@ -161,41 +177,25 @@
       "top4": 0.0,
       "europa": 0.0006,
       "playoff": 0.0,
-      "rel": 0.0426,
-      "att": 0.962,
-      "dfn": 1.099
-    },
-    {
-      "team": "SK Beveren",
-      "j": 15,
-      "pts": 18,
-      "gd": -6,
-      "exp": 40.1,
-      "lo": 33,
-      "hi": 47,
-      "title": 0.0,
-      "top4": 0.0,
-      "europa": 0.001,
-      "playoff": 0.0,
-      "rel": 0.0438,
-      "att": 0.839,
-      "dfn": 1.027
+      "rel": 0.0398,
+      "att": 0.959,
+      "dfn": 1.097
     },
     {
       "team": "Cercle Brugge",
       "j": 15,
       "pts": 16,
       "gd": -8,
-      "exp": 38.7,
-      "lo": 32,
+      "exp": 38.5,
+      "lo": 31,
       "hi": 46,
       "title": 0.0,
       "top4": 0.0,
-      "europa": 0.0004,
+      "europa": 0.0002,
       "playoff": 0.0,
-      "rel": 0.0756,
-      "att": 0.965,
-      "dfn": 1.146
+      "rel": 0.0782,
+      "att": 0.962,
+      "dfn": 1.153
     },
     {
       "team": "Westerlo",
@@ -209,9 +209,9 @@
       "top4": 0.0,
       "europa": 0.0002,
       "playoff": 0.0,
-      "rel": 0.1012,
-      "att": 0.905,
-      "dfn": 1.2
+      "rel": 0.0978,
+      "att": 0.903,
+      "dfn": 1.197
     },
     {
       "team": "Royal Antwerp",
@@ -225,9 +225,9 @@
       "top4": 0.0,
       "europa": 0.0,
       "playoff": 0.0,
-      "rel": 0.1206,
-      "att": 0.971,
-      "dfn": 1.259
+      "rel": 0.1184,
+      "att": 0.969,
+      "dfn": 1.256
     },
     {
       "team": "Lommel",
@@ -236,30 +236,30 @@
       "gd": 0,
       "exp": 35.8,
       "lo": 29,
-      "hi": 43,
+      "hi": 42,
       "title": 0.0,
       "top4": 0.0,
       "europa": 0.0,
       "playoff": 0.0,
-      "rel": 0.1648,
-      "att": 0.774,
-      "dfn": 1.193
+      "rel": 0.163,
+      "att": 0.772,
+      "dfn": 1.19
     },
     {
       "team": "KV Mechelen",
       "j": 15,
       "pts": 13,
       "gd": -17,
-      "exp": 34.2,
+      "exp": 33.9,
       "lo": 27,
       "hi": 41,
       "title": 0.0,
       "top4": 0.0,
       "europa": 0.0,
       "playoff": 0.0,
-      "rel": 0.2962,
-      "att": 0.742,
-      "dfn": 1.027
+      "rel": 0.3102,
+      "att": 0.741,
+      "dfn": 1.04
     },
     {
       "team": "RAAL La Louvière",
@@ -273,25 +273,25 @@
       "top4": 0.0,
       "europa": 0.0,
       "playoff": 0.0,
-      "rel": 0.3138,
-      "att": 0.915,
-      "dfn": 1.178
+      "rel": 0.3118,
+      "att": 0.912,
+      "dfn": 1.175
     },
     {
       "team": "Kortrijk",
       "j": 15,
       "pts": 6,
       "gd": -24,
-      "exp": 26.2,
+      "exp": 26.1,
       "lo": 19,
       "hi": 33,
       "title": 0.0,
       "top4": 0.0,
       "europa": 0.0,
       "playoff": 0.0,
-      "rel": 0.8332,
-      "att": 0.783,
-      "dfn": 1.131
+      "rel": 0.8356,
+      "att": 0.787,
+      "dfn": 1.144
     }
   ]
 }
